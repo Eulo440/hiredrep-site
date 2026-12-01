@@ -3,4 +3,5 @@ Allow: /
 Disallow: /d/
 Disallow: /login.html
 Disallow: /dashboard.html
+Disallow: /dashboard/
 Sitemap: https://hiredrep.ai/sitemap.xml

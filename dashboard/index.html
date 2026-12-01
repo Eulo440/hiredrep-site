@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Outreach performance — HiredRep</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .ops-page h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      max-width: 16ch;
+      margin-bottom: 0.55rem;
+    }
+
+    .ops-page .page-hero { padding: 1.75rem 0 1.15rem; }
+
+    .ops-page .lede {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .ops-page .section { padding: 0 0 3rem; }
+
+    .ops-updated {
+      margin: 0 0 1.1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .ranges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0 0 0.7rem;
+    }
+
+    .ranges button {
+      flex: 1 1 auto;
+      min-height: 2.75rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--ink-2);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ranges button[aria-pressed="true"] {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--cream);
+    }
+
+    .ranges button:hover {
+      border-color: var(--forest-mid);
+    }
+
+    .ranges button[aria-pressed="true"]:hover {
+      background: var(--forest-mid);
+      color: var(--cream);
+    }
+
+    .range-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .status {
+      margin: 0;
+      color: var(--ink-2);
+    }
+
+    .status.is-error { color: var(--draft); }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 0 0 1rem;
+    }
+
+    .kpi-wide { grid-column: span 2; }
+
+    .kpi {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 1rem 1.05rem 0.9rem;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .kpi-value {
+      margin: 0;
+      font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-label {
+      margin: 0.4rem 0 0;
+      color: var(--ink-2);
+      font-size: 0.92rem;
+      font-weight: 650;
+      line-height: 1.3;
+    }
+
+    .kpi-detail {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .ops-page .dash-card h2 {
+      font-size: 1.35rem;
+      max-width: none;
+      margin: 0 0 0.35rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .legend li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .swatch-sent {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 0.15rem;
+      background: var(--forest);
+    }
+
+    .swatch-replies {
+      width: 0.85rem;
+      height: 0.45rem;
+      border-bottom: 2px solid var(--brass);
+      position: relative;
+    }
+
+    .swatch-replies::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 7px;
+      height: 7px;
+      margin-left: -3.5px;
+      border-radius: 50%;
+      background: var(--brass);
+    }
+
+    .chart-scroll {
+      overflow-x: auto;
+      margin-top: 0.85rem;
+    }
+
+    .ops-page .chart-scroll svg {
+      display: block;
+    }
+
+    .ops-page .chart-scroll.is-wide svg {
+      max-width: none;
+    }
+
+    .chart-empty {
+      margin: 0.85rem 0 0.15rem;
+      color: var(--muted);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: 0.35rem;
+    }
+
+    .ops-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ops-table th,
+    .ops-table td {
+      text-align: right;
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .ops-table th:first-child,
+    .ops-table td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--cream);
+    }
+
+    .ops-table thead th {
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ops-table tbody th {
+      color: var(--ink);
+      font-size: inherit;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .ops-table tbody tr:last-child td { border-bottom: 0; }
+
+    .ops-foot {
+      background: var(--forest-deep);
+      color: #d5ccbb;
+      padding: 1.25rem 0;
+      font-size: 0.9rem;
+    }
+
+    .ops-foot p { margin: 0; }
+
+    @media (max-width: 900px) {
+      .kpis { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .ranges button { flex: 1 1 calc(50% - 0.4rem); }
+      .ops-page .page-hero { padding-top: 1.25rem; }
+    }
+
+    @media (max-width: 700px) {
+      .ops-table thead { display: none; }
+
+      .ops-table,
+      .ops-table tbody,
+      .ops-table tr,
+      .ops-table th,
+      .ops-table td {
+        display: block;
+        width: auto;
+      }
+
+      .ops-table tr {
+        padding: 0.35rem 0 0.8rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .ops-table tbody tr:last-child { border-bottom: 0; }
+
+      .ops-table tbody th,
+      .ops-table td {
+        position: static;
+        border-bottom: 0;
+        white-space: normal;
+        background: transparent;
+      }
+
+      .ops-table tbody th {
+        padding: 0.45rem 0 0.15rem;
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        font-weight: 560;
+      }
+
+      .ops-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        text-align: right;
+        padding: 0.28rem 0;
+      }
+
+      .ops-table td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-weight: 600;
+        text-align: left;
+      }
+
+      .ops-table td.is-empty {
+        display: block;
+        text-align: left;
+        color: var(--muted);
+      }
+
+      .ops-table td.is-empty::before { content: none; }
+    }
+
+    @media (max-width: 340px) {
+      .kpis { grid-template-columns: 1fr; }
+      .kpi-wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body class="ops-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="/index.html" aria-label="HiredRep.ai home">
+        <img class="logo-mark" src="/assets/mark.svg" alt="">
+        <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
+      </a>
+      <p class="eyebrow" style="margin:0">Internal</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Outreach</p>
+        <h1>How our own cold email is doing.</h1>
+        <p class="lede">Daily totals only. This page never lists a person, a company, or a message.</p>
+        <p class="ops-updated" id="updated">Last updated —</p>
+        <p class="status" id="status">Loading outreach counts…</p>
+        <div id="board" hidden>
+          <div class="ranges" role="group" aria-label="Date range">
+            <button type="button" data-range="day" aria-pressed="false">Last day</button>
+            <button type="button" data-range="7d" aria-pressed="false">Last 7 days</button>
+            <button type="button" data-range="30d" aria-pressed="false">Last 30 days</button>
+            <button type="button" data-range="6mo" aria-pressed="false">Last 6 months</button>
+            <button type="button" data-range="1y" aria-pressed="false">Last year</button>
+            <button type="button" data-range="all" aria-pressed="true">All time</button>
+          </div>
+          <p class="range-note" id="range-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="visually-hidden" id="totals-heading">Totals for the selected range</h2>
+        <div class="kpis" id="kpis" hidden aria-labelledby="totals-heading">
+          <article class="kpi kpi-wide">
+            <p class="kpi-value font-serif" id="kpi-sent">—</p>
+            <p class="kpi-label">Emails sent</p>
+            <p class="kpi-detail" id="kpi-sent-detail"></p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-value font-serif" id="kpi-replies">—</p>
+            <p class="kpi-label">Replies</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-value font-serif" id="kpi-reply-rate">—</p>
+            <p class="kpi-label">Reply rate</p>
+            <p class="kpi-detail">Replies ÷ emails sent</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-value font-serif" id="kpi-positive">—</p>
+            <p class="kpi-label">Positive replies</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-value font-serif" id="kpi-bounces">—</p>
+            <p class="kpi-label">Bounces</p>
+            <p class="kpi-detail" id="kpi-bounce-rate"></p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-value font-serif" id="kpi-opt-outs">—</p>
+            <p class="kpi-label">Opt-outs</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-value font-serif" id="kpi-meetings">—</p>
+            <p class="kpi-label">Meetings booked</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-value font-serif" id="kpi-signups">—</p>
+            <p class="kpi-label">Free-month sign-ups</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-value font-serif" id="kpi-paying">—</p>
+            <p class="kpi-label">Paying customers</p>
+            <p class="kpi-detail">Added in this range</p>
+          </article>
+          <article class="kpi kpi-wide">
+            <p class="kpi-value font-serif" id="kpi-mrr">—</p>
+            <p class="kpi-label">MRR</p>
+            <p class="kpi-detail">Current. Not filtered by the range.</p>
+          </article>
+        </div>
+
+        <article class="dash-card" id="chart-card" hidden>
+          <h2>Sent and replies</h2>
+          <p class="fine-print">Each day in the selected range. Bars are emails sent. The line is replies.</p>
+          <ul class="legend">
+            <li><span class="swatch-sent" aria-hidden="true"></span> Sent</li>
+            <li><span class="swatch-replies" aria-hidden="true"></span> Replies</li>
+          </ul>
+          <div class="chart-scroll" id="chart"></div>
+        </article>
+
+        <article class="dash-card" id="table-card" hidden>
+          <h2>Daily counts</h2>
+          <div class="table-scroll">
+            <table class="ops-table">
+              <caption class="visually-hidden">Daily outreach counts for the selected range, oldest first</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Sent</th>
+                  <th scope="col">Touch 1</th>
+                  <th scope="col">Follow-ups</th>
+                  <th scope="col">Replies</th>
+                  <th scope="col">Positive replies</th>
+                  <th scope="col">Bounces</th>
+                  <th scope="col">Opt-outs</th>
+                  <th scope="col">Meetings</th>
+                  <th scope="col">Sign-ups</th>
+                  <th scope="col">Paying</th>
+                </tr>
+              </thead>
+              <tbody id="day-rows"></tbody>
+            </table>
+          </div>
+        </article>
+        <p class="visually-hidden" id="live-summary" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ops-foot">
+    <div class="wrap">
+      <p>HiredRep · internal outreach counts · dates in Central time</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var FIELDS = ["sent", "touch1", "followups", "replies", "positive_replies", "bounces", "opt_outs", "meetings", "signups", "paying_customers_added"];
+      var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+      var state = { days: [], mrr: 0, range: "all" };
+
+      var updatedEl = document.getElementById("updated");
+      var statusEl = document.getElementById("status");
+      var boardEl = document.getElementById("board");
+      var noteEl = document.getElementById("range-note");
+      var chartEl = document.getElementById("chart");
+      var rowsEl = document.getElementById("day-rows");
+      var summaryEl = document.getElementById("live-summary");
+      var kpisEl = document.getElementById("kpis");
+      var chartCard = document.getElementById("chart-card");
+      var tableCard = document.getElementById("table-card");
+
+      function count(value) {
+        if (value === undefined || value === null || value === "") return 0;
+        var n = typeof value === "number" ? value : Number(value);
+        if (!isFinite(n) || n < 0) return 0;
+        return n;
+      }
+
+      function formatCount(n) {
+        var digits = Math.abs(n - Math.round(n)) < 1e-9 ? 0 : 1;
+        return n.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
+      }
+
+      function formatMoney(n) {
+        var whole = Math.abs(n - Math.round(n)) < 1e-9;
+        return n.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: whole ? 0 : 2,
+          minimumFractionDigits: whole ? 0 : 2
+        });
+      }
+
+      function formatRate(numer, denom) {
+        if (!(denom > 0)) return "—";
+        var pct = Math.round((numer / denom) * 1000) / 10;
+        if (Math.abs(pct - Math.round(pct)) < 1e-9) return Math.round(pct).toLocaleString("en-US") + "%";
+        return pct.toFixed(1) + "%";
+      }
+
+      function parseISO(iso) {
+        var parts = iso.split("-");
+        return { y: Number(parts[0]), m: Number(parts[1]), d: Number(parts[2]) };
+      }
+
+      function isRealDate(iso) {
+        if (typeof iso !== "string" || !DATE_RE.test(iso)) return false;
+        var p = parseISO(iso);
+        var dt = new Date(Date.UTC(p.y, p.m - 1, p.d));
+        return dt.getUTCFullYear() === p.y && dt.getUTCMonth() === p.m - 1 && dt.getUTCDate() === p.d;
+      }
+
+      function addDays(iso, delta) {
+        var p = parseISO(iso);
+        var dt = new Date(Date.UTC(p.y, p.m - 1, p.d + delta));
+        return dt.toISOString().slice(0, 10);
+      }
+
+      function addMonths(iso, delta) {
+        var p = parseISO(iso);
+        var monthIndex = p.m - 1 + delta;
+        var year = p.y + Math.floor(monthIndex / 12);
+        var month = monthIndex - Math.floor(monthIndex / 12) * 12;
+        var last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+        var day = Math.min(p.d, last);
+        var dt = new Date(Date.UTC(year, month, day));
+        return dt.toISOString().slice(0, 10);
+      }
+
+      function todayChicago() {
+        var parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Chicago",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(new Date());
+        var y = "";
+        var m = "";
+        var d = "";
+        parts.forEach(function (part) {
+          if (part.type === "year") y = part.value;
+          if (part.type === "month") m = part.value;
+          if (part.type === "day") d = part.value;
+        });
+        return y + "-" + m + "-" + d;
+      }
+
+      function formatDay(iso, withYear) {
+        var p = parseISO(iso);
+        var dt = new Date(Date.UTC(p.y, p.m - 1, p.d));
+        var opts = { timeZone: "UTC", month: "short", day: "numeric" };
+        if (withYear) opts.year = "numeric";
+        return new Intl.DateTimeFormat("en-US", opts).format(dt);
+      }
+
+      function formatUpdated(iso) {
+        var dt = new Date(iso);
+        if (!iso || isNaN(dt.getTime())) return "Last updated —";
+        var clock = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Chicago",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit"
+        }).format(dt);
+        return "Last updated " + clock + " Central";
+      }
+
+      function normalize(payload) {
+        var source = payload && typeof payload === "object" ? payload : {};
+        var rawDays = Array.isArray(source.days) ? source.days : [];
+        var byDate = {};
+        rawDays.forEach(function (raw) {
+          if (!raw || typeof raw !== "object" || !isRealDate(raw.date)) return;
+          if (!byDate[raw.date]) {
+            byDate[raw.date] = { date: raw.date };
+            FIELDS.forEach(function (key) { byDate[raw.date][key] = 0; });
+          }
+          FIELDS.forEach(function (key) {
+            byDate[raw.date][key] += count(raw[key]);
+          });
+        });
+        var days = Object.keys(byDate).sort().map(function (date) { return byDate[date]; });
+        return {
+          updatedAt: typeof source.updated_at === "string" ? source.updated_at : "",
+          mrr: count(source.mrr_usd),
+          days: days
+        };
+      }
+
+      function boundsFor(rangeId, today) {
+        if (rangeId === "day") return { start: today, end: today };
+        if (rangeId === "7d") return { start: addDays(today, -6), end: today };
+        if (rangeId === "30d") return { start: addDays(today, -29), end: today };
+        if (rangeId === "6mo") return { start: addMonths(today, -6), end: today };
+        if (rangeId === "1y") return { start: addMonths(today, -12), end: today };
+        return { start: null, end: null };
+      }
+
+      function daysInRange(rangeId) {
+        var today = todayChicago();
+        var bounds = boundsFor(rangeId, today);
+        var days = state.days.filter(function (day) {
+          if (bounds.start && day.date < bounds.start) return false;
+          if (bounds.end && day.date > bounds.end) return false;
+          return true;
+        });
+        return { today: today, bounds: bounds, days: days };
+      }
+
+      function sumDays(days) {
+        var totals = {};
+        FIELDS.forEach(function (key) { totals[key] = 0; });
+        days.forEach(function (day) {
+          FIELDS.forEach(function (key) { totals[key] += day[key]; });
+        });
+        return totals;
+      }
+
+      function setText(id, value) {
+        document.getElementById(id).textContent = value;
+      }
+
+      function rangeLabel(view) {
+        var n = view.days.length;
+        var noun = n === 1 ? "1 day recorded" : formatCount(n) + " days recorded";
+        if (state.range === "all") return "All time · " + noun;
+        var startText = formatDay(view.bounds.start, true);
+        var endText = formatDay(view.bounds.end, true);
+        var windowText = view.bounds.start === view.bounds.end ? startText : startText + " – " + endText;
+        return windowText + " · Central time · " + noun;
+      }
+
+      function renderKpis(totals) {
+        var replyRate = formatRate(totals.replies, totals.sent);
+        var bounceRate = formatRate(totals.bounces, totals.sent);
+        setText("kpi-sent", formatCount(totals.sent));
+        setText("kpi-sent-detail", formatCount(totals.touch1) + " touch 1 · " + formatCount(totals.followups) + " follow-ups");
+        setText("kpi-replies", formatCount(totals.replies));
+        setText("kpi-reply-rate", replyRate);
+        setText("kpi-positive", formatCount(totals.positive_replies));
+        setText("kpi-bounces", formatCount(totals.bounces));
+        setText("kpi-bounce-rate", bounceRate === "—" ? "— bounce rate" : bounceRate + " bounce rate");
+        setText("kpi-opt-outs", formatCount(totals.opt_outs));
+        setText("kpi-meetings", formatCount(totals.meetings));
+        setText("kpi-signups", formatCount(totals.signups));
+        setText("kpi-paying", formatCount(totals.paying_customers_added));
+        setText("kpi-mrr", formatMoney(state.mrr));
+        summaryEl.textContent = rangeLabel(daysInRange(state.range))
+          + ". Emails sent " + formatCount(totals.sent)
+          + ", replies " + formatCount(totals.replies)
+          + ", reply rate " + (replyRate === "—" ? "unavailable" : replyRate)
+          + ", positive replies " + formatCount(totals.positive_replies)
+          + ", bounces " + formatCount(totals.bounces)
+          + ", bounce rate " + (bounceRate === "—" ? "unavailable" : bounceRate)
+          + ", opt-outs " + formatCount(totals.opt_outs)
+          + ", meetings booked " + formatCount(totals.meetings)
+          + ", free-month sign-ups " + formatCount(totals.signups)
+          + ", paying customers added " + formatCount(totals.paying_customers_added)
+          + ", current MRR " + formatMoney(state.mrr) + ".";
+      }
+
+      function niceMax(value) {
+        if (value <= 1) return 1;
+        var pow = Math.pow(10, Math.floor(Math.log(value) / Math.LN10));
+        var scaled = value / pow;
+        var nice = scaled <= 1 ? 1 : scaled <= 2 ? 2 : scaled <= 5 ? 5 : 10;
+        return nice * pow;
+      }
+
+      function svgEl(name) {
+        return document.createElementNS("http://www.w3.org/2000/svg", name);
+      }
+
+      function renderChart(days) {
+        while (chartEl.firstChild) chartEl.removeChild(chartEl.firstChild);
+        chartEl.classList.remove("is-wide");
+        if (!days.length) {
+          var empty = document.createElement("p");
+          empty.className = "chart-empty";
+          empty.textContent = "No days in this range.";
+          chartEl.appendChild(empty);
+          return;
+        }
+
+        var maxValue = 0;
+        days.forEach(function (day) {
+          maxValue = Math.max(maxValue, day.sent, day.replies);
+        });
+        var yMax = niceMax(maxValue);
+        var yLabel = formatCount(yMax);
+        var padL = Math.max(40, 12 + yLabel.length * 8);
+        var padR = 12;
+        var padT = 14;
+        var padB = 32;
+        var plotH = 168;
+        var width = chartEl.clientWidth || 640;
+        var minSlot = 36;
+        var available = Math.max(220, width - padL - padR);
+        var slot = available / days.length;
+        var wide = slot < minSlot;
+        if (wide) slot = minSlot;
+        var plotW = slot * days.length;
+        var svgW = Math.round(padL + plotW + padR);
+        var svgH = padT + plotH + padB;
+        var barW = Math.max(8, Math.min(56, slot * 0.28));
+
+        var svg = svgEl("svg");
+        svg.setAttribute("viewBox", "0 0 " + svgW + " " + svgH);
+        svg.setAttribute("role", "img");
+        var title = svgEl("title");
+        var sentTotal = 0;
+        var replyTotal = 0;
+        days.forEach(function (day) {
+          sentTotal += day.sent;
+          replyTotal += day.replies;
+        });
+        title.textContent = "Daily emails sent and replies. "
+          + formatCount(sentTotal) + " sent and "
+          + formatCount(replyTotal) + " replies across "
+          + days.length + (days.length === 1 ? " day." : " days.");
+        svg.appendChild(title);
+
+        function yOf(value) {
+          return padT + plotH - (value / yMax) * plotH;
+        }
+
+        [0, 0.5, 1].forEach(function (step) {
+          var value = yMax * step;
+          var y = yOf(value);
+          var grid = svgEl("line");
+          grid.setAttribute("x1", String(padL));
+          grid.setAttribute("x2", String(padL + plotW));
+          grid.setAttribute("y1", String(y));
+          grid.setAttribute("y2", String(y));
+          grid.setAttribute("stroke", step === 0 ? "#c9c0ab" : "#e4dccb");
+          grid.setAttribute("stroke-width", "1");
+          svg.appendChild(grid);
+          var label = svgEl("text");
+          label.setAttribute("x", String(padL - 8));
+          label.setAttribute("y", String(y + 4));
+          label.setAttribute("text-anchor", "end");
+          label.setAttribute("fill", "#6a6359");
+          label.setAttribute("font-size", "11");
+          label.setAttribute("font-family", "Instrument Sans, Helvetica, Arial, sans-serif");
+          label.textContent = formatCount(value);
+          svg.appendChild(label);
+        });
+
+        var line = svgEl("polyline");
+        var points = [];
+        var labelEvery = days.length <= 10 ? 1 : Math.ceil(days.length / 8);
+
+        days.forEach(function (day, index) {
+          var cx = padL + slot * index + slot / 2;
+          var barX = cx - barW / 2;
+          var barY = yOf(day.sent);
+          var base = yOf(0);
+          var group = svgEl("g");
+          var tip = svgEl("title");
+          tip.textContent = formatDay(day.date, true) + ": " + formatCount(day.sent) + " sent, " + formatCount(day.replies) + " replies";
+          group.appendChild(tip);
+          var bar = svgEl("rect");
+          bar.setAttribute("x", String(barX));
+          bar.setAttribute("y", String(Math.min(barY, base)));
+          bar.setAttribute("width", String(barW));
+          bar.setAttribute("height", String(Math.max(0, base - barY)));
+          bar.setAttribute("rx", "3");
+          bar.setAttribute("fill", "#1b3d34");
+          group.appendChild(bar);
+          svg.appendChild(group);
+          points.push(cx + "," + yOf(day.replies));
+
+          if (index % labelEvery === 0 || index === days.length - 1) {
+            var xlab = svgEl("text");
+            xlab.setAttribute("x", String(cx));
+            xlab.setAttribute("y", String(svgH - 8));
+            xlab.setAttribute("text-anchor", "middle");
+            xlab.setAttribute("fill", "#6a6359");
+            xlab.setAttribute("font-size", "11");
+            xlab.setAttribute("font-family", "Instrument Sans, Helvetica, Arial, sans-serif");
+            xlab.textContent = formatDay(day.date, false);
+            svg.appendChild(xlab);
+          }
+        });
+
+        line.setAttribute("points", points.join(" "));
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke", "#b07d3f");
+        line.setAttribute("stroke-width", "2");
+        line.setAttribute("stroke-linejoin", "round");
+        line.setAttribute("stroke-linecap", "round");
+        svg.appendChild(line);
+
+        days.forEach(function (day, index) {
+          var cx = padL + slot * index + slot / 2;
+          var dot = svgEl("circle");
+          dot.setAttribute("cx", String(cx));
+          dot.setAttribute("cy", String(yOf(day.replies)));
+          dot.setAttribute("r", "3.5");
+          dot.setAttribute("fill", "#b07d3f");
+          var tip = svgEl("title");
+          tip.textContent = formatDay(day.date, true) + ": " + formatCount(day.replies) + " replies";
+          dot.appendChild(tip);
+          svg.appendChild(dot);
+        });
+
+        if (wide) {
+          chartEl.classList.add("is-wide");
+          svg.style.width = svgW + "px";
+          svg.style.height = svgH + "px";
+        } else {
+          svg.style.width = "100%";
+          svg.style.height = "auto";
+        }
+        chartEl.appendChild(svg);
+      }
+
+      function renderTable(days) {
+        while (rowsEl.firstChild) rowsEl.removeChild(rowsEl.firstChild);
+        if (!days.length) {
+          var tr = document.createElement("tr");
+          var td = document.createElement("td");
+          td.colSpan = 11;
+          td.className = "is-empty";
+          td.textContent = "No days in this range.";
+          tr.appendChild(td);
+          rowsEl.appendChild(tr);
+          return;
+        }
+        days.forEach(function (day) {
+          var tr = document.createElement("tr");
+          var values = [
+            ["Date", formatDay(day.date, true)],
+            ["Sent", formatCount(day.sent)],
+            ["Touch 1", formatCount(day.touch1)],
+            ["Follow-ups", formatCount(day.followups)],
+            ["Replies", formatCount(day.replies)],
+            ["Positive replies", formatCount(day.positive_replies)],
+            ["Bounces", formatCount(day.bounces)],
+            ["Opt-outs", formatCount(day.opt_outs)],
+            ["Meetings", formatCount(day.meetings)],
+            ["Sign-ups", formatCount(day.signups)],
+            ["Paying", formatCount(day.paying_customers_added)]
+          ];
+          values.forEach(function (pair, index) {
+            var cell = document.createElement(index === 0 ? "th" : "td");
+            if (index === 0) cell.scope = "row";
+            else cell.setAttribute("data-label", pair[0]);
+            cell.textContent = pair[1];
+            tr.appendChild(cell);
+          });
+          rowsEl.appendChild(tr);
+        });
+      }
+
+      function render() {
+        var view = daysInRange(state.range);
+        var totals = sumDays(view.days);
+        noteEl.textContent = rangeLabel(view);
+        renderKpis(totals);
+        renderChart(view.days);
+        renderTable(view.days);
+        document.querySelectorAll(".ranges button").forEach(function (button) {
+          button.setAttribute("aria-pressed", button.getAttribute("data-range") === state.range ? "true" : "false");
+        });
+      }
+
+      document.querySelectorAll(".ranges button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          state.range = button.getAttribute("data-range");
+          render();
+        });
+      });
+
+      var resizeTimer = 0;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          if (!boardEl.hidden) renderChart(daysInRange(state.range).days);
+        }, 120);
+      });
+
+      fetch("data.json?ts=" + Date.now(), { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("status " + response.status);
+          return response.json();
+        })
+        .then(function (payload) {
+          var data = normalize(payload);
+          state.days = data.days;
+          state.mrr = data.mrr;
+          updatedEl.textContent = formatUpdated(data.updatedAt);
+          statusEl.hidden = true;
+          boardEl.hidden = false;
+          kpisEl.hidden = false;
+          chartCard.hidden = false;
+          tableCard.hidden = false;
+          render();
+        })
+        .catch(function () {
+          statusEl.textContent = "Outreach counts could not be loaded.";
+          statusEl.classList.add("is-error");
+        });
+    })();
+  </script>
+  <noscript>
+    <p class="wrap" style="margin:0 0 2rem;color:#3c362f">This page needs JavaScript to load the daily counts.</p>
+  </noscript>
+</body>
+</html>
