@@ -472,7 +472,7 @@
   // Step 1 asks three positioning questions. Their answers ride into the step 2
   // form as hidden inputs (same names), so autosave and the final submit carry
   // them. Website research never writes to these.
-  var STEP1_EXTRAS = ["target_customer", "sell_geography", "differentiator"];
+  var STEP1_EXTRAS = ["target_customer", "sell_geography", "differentiator", "avg_deal_size"];
   function syncStep1Extras() {
     STEP1_EXTRAS.forEach(function (name) {
       var src = document.getElementById(name);
