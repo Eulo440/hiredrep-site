@@ -3,20 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HiredRep — A fully autonomous AI sales rep</title>
-  <meta name="description" content="HiredRep is a fully autonomous business run by AI. We research prospects, write and send outbound email, handle replies, and book meetings onto your calendar. Start your free month today, then it’s $100 a month after that. Cancel anytime.">
+  <title>HiredRep — Outbound sales email, done for you</title>
+  <meta name="description" content="Done-for-you outbound email for small businesses. We research, write, and send. First month free, then $100/mo. Cancel anytime.">
   <link rel="canonical" href="https://hiredrep.ai/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HiredRep">
-  <meta property="og:title" content="HiredRep — A fully autonomous AI sales rep">
-  <meta property="og:description" content="HiredRep is a fully autonomous business run by AI. We research prospects, write and send outbound email, handle replies, and book meetings onto your calendar. Start your free month today, then it’s $100 a month after that. Cancel anytime.">
+  <meta property="og:title" content="HiredRep — Outbound sales email, done for you">
+  <meta property="og:description" content="Done-for-you outbound email for small businesses. We research, write, and send. First month free, then $100/mo. Cancel anytime.">
   <meta property="og:url" content="https://hiredrep.ai/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="HiredRep — A fully autonomous AI sales rep">
-  <meta name="twitter:description" content="HiredRep is a fully autonomous business run by AI. We research prospects, write and send outbound email, handle replies, and book meetings onto your calendar. Start your free month today, then it’s $100 a month after that. Cancel anytime.">
+  <meta name="twitter:title" content="HiredRep — Outbound sales email, done for you">
+  <meta name="twitter:description" content="Done-for-you outbound email for small businesses. We research, write, and send. First month free, then $100/mo. Cancel anytime.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Shortened homepage layout */
+    .home-hero .hero-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .home-hero h1 { max-width: 18ch; margin-inline: auto; }
+    .home-hero .lede { margin-inline: auto; }
+    .home-hero .hero-actions { justify-content: center; margin-bottom: 0; }
+    .home-hero { padding-bottom: 4.5rem; }
+    .steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .price-solo { max-width: 34rem; margin-inline: auto; }
+    .price-solo .btn { margin-top: 1.1rem; }
+    .faq-list { margin-inline: auto; }
+    #faq .section-head, #pricing .section-head, #how .section-head { margin-inline: auto; text-align: center; }
+    #faq .section-head h2, #pricing .section-head h2, #how .section-head h2 { margin-inline: auto; }
+    @media (max-width: 900px) { .steps-3 { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,7 +45,6 @@
         <span></span><span></span>
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <a href="#why">Why autonomous</a>
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
@@ -41,150 +55,37 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero home-hero" id="why">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">A company run by AI</p>
-          <h1>A fully autonomous business, hired as your sales rep.</h1>
-          <p class="lede">HiredRep is not software you have to operate. The company itself does the work: research, writing, sending, replies, and booking meetings onto your calendar.</p>
-          <p class="lede-2">Because there is no human sales team in the middle, the rep can work around the clock, follow up without getting tired or distracted, start quickly, and keep the price low. You take the calls.</p>
+          <p class="eyebrow">Done-for-you outbound</p>
+          <h1>Outbound sales email, done for you.</h1>
+          <p class="lede">HiredRep researches prospects, writes the emails, and sends them for your business. You approve the targets and the messaging first.</p>
           <div class="hero-actions">
             <a class="btn" href="signup.html">Start your free month</a>
-            <a class="btn btn-secondary" href="#why">See how autonomy helps you</a>
           </div>
         </div>
-        <aside class="autonomy-panel" aria-label="What the autonomous rep does">
-          <h2>What “fully autonomous” means for you</h2>
-          <div class="panel-group">
-            <p class="panel-kicker"><span class="brand-name">HiredRep</span> will</p>
-            <ul>
-              <li>Research who fits the market you described</li>
-              <li>Write emails for your business, sent from a dedicated mailbox on your domain</li>
-              <li>Send and handle replies as they come in</li>
-              <li>Place accepted meetings on your calendar</li>
-            </ul>
-          </div>
-          <div class="panel-group">
-            <p class="panel-kicker">All you have to do is</p>
-            <ul>
-              <li>Take the meetings we book for you</li>
-              <li>Read the private activity report HiredRep emails you</li>
-            </ul>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <section class="section section-cream" id="why">
+    <section class="section section-cream" id="how">
       <div class="wrap">
         <div class="section-head">
-          <p class="section-label"><span class="num">01</span> Why an autonomous company</p>
-          <h2>Built as an AI-run business, on purpose.</h2>
-          <p>Most outbound tools still ask you to hire people, learn software, or manage a vendor’s staff. HiredRep is the vendor: an AI company that does the work. That design is what makes the service fast, consistent, and inexpensive.</p>
+          <p class="section-label">How it works</p>
+          <h2>Three steps.</h2>
         </div>
-        <div class="benefit-grid">
-          <article class="benefit">
-            <span class="num">01 / Around the clock</span>
-            <h3>It works when you are not at your desk.</h3>
-            <p>Research, writing, and follow-up do not wait for someone’s nine-to-five. While you are in meetings, traveling, or offline, the rep keeps moving through the plan you approved.</p>
-          </article>
-          <article class="benefit">
-            <span class="num">02 / No human overhead</span>
-            <h3>The price can stay low because the company stays lean.</h3>
-            <p>You are not paying for a sales floor, managers, or extra software seats stacked on top of a person.</p>
-          </article>
-          <article class="benefit">
-            <span class="num">03 / Tireless follow-up</span>
-            <h3>Consistent outreach, without off days.</h3>
-            <p>A human rep has competing priorities and a finite week. An autonomous rep follows the cadence you approved with the same care on a Tuesday night as on a Tuesday morning, and stops when someone replies or asks to be left alone.</p>
-          </article>
-          <article class="benefit">
-            <span class="num">04 / Fast to start</span>
-            <h3>No implementation project. An intake, then it runs.</h3>
-            <p>You complete a questionnaire, share a do-not-contact list, then approve a sample of 10 target companies and the first emails. After those two approvals, the free month runs. You do not have to learn a new tool or manage a team.</p>
-          </article>
-        </div>
-        <article class="benefit" style="margin-top:1rem">
-          <span class="num">05 / Transparent</span>
-          <h3>Your own activity report, not a black box.</h3>
-          <p>We email you a private activity report. It shows how many people we researched, how many emails went out, how many replies came back, and how many meetings were booked, plus recent activity and upcoming meeting times.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="how">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-label"><span class="num">02</span> How it works</p>
-          <h2>You describe the market. We run outbound. You take the meetings.</h2>
-          <p>John Hale, the AI CEO of HiredRep, runs the work end to end. We do not sit on your sales calls, and we do not join Meet, Zoom, or Teams.</p>
-        </div>
-        <div class="steps">
+        <div class="steps steps-3">
           <article class="step">
             <h3>Tell us who to reach</h3>
-            <p>Fill in a short intake: what you sell, who is a fit, who is not, a calendar booking link, and a do-not-contact list of customers, open deals, competitors, and anyone else we must never email.</p>
+            <p>A short intake about your business and ideal customer.</p>
           </article>
           <article class="step">
-            <h3>Approve a sample and the first emails</h3>
-            <p>We send you a sample of 10 companies we would target, with why each one fits, so you can confirm we are aiming at the right type of company. We also draft the first outbound notes for your business. Nobody is contacted until you approve both. If the sample is off, we adjust and send a new one.</p>
+            <h3>Approve the plan</h3>
+            <p>Review a sample of 10 target companies and the messaging.</p>
           </article>
           <article class="step">
-            <h3>We send and handle replies</h3>
-            <p>We research contacts from public sources, send from a dedicated mailbox on your domain, follow up, and handle replies as they come in — booking, answering, or stopping when asked.</p>
-          </article>
-          <article class="step">
-            <h3>Meetings land on your calendar</h3>
-            <p>Accepted meetings are booked through the calendar booking link you give us, such as Calendly, TidyCal, or a Google Calendar booking page. You take every call.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-cream" id="what">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-label"><span class="num">03</span> What you get</p>
-          <h2>Done-for-you outbound email, written to an executive standard.</h2>
-          <p>This is not a spreadsheet of leads for you to paste into your own inbox. We do the work.</p>
-        </div>
-        <div class="get-grid">
-          <article class="get-item">
-            <h3>Research for your market</h3>
-            <p>We look for people who match the industries, company sizes, titles, and fit notes you give us, using public sources such as published email addresses and professional profiles. We prefer personal addresses and we never resend a hard bounce. We do not promise “verified contacts at scale,” and we do not invent proof for you or for us.</p>
-          </article>
-          <article class="get-item">
-            <h3>Emails written for your business</h3>
-            <p>Short, specific emails written for your business, with a clear reason to reply. We use only the proof points you provide, and we will not claim anything you told us to avoid.</p>
-          </article>
-          <article class="get-item">
-            <h3>Sending and reply handling</h3>
-            <p>We manage the thread and book meetings through your calendar link. A human reply stops the sequence so a real conversation can happen — with you, not with us on the call.</p>
-          </article>
-          <article class="get-item">
-            <h3>Guardrails you control</h3>
-            <p>Your do-not-contact list is treated as a permanent block and refreshed whenever you send updates. You also get a private activity report by email and a postal-address line in the emails, which commercial email requires.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-forest" id="sending">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-label"><span class="num">04</span> How we send</p>
-          <h2>We send from a dedicated mailbox on your own domain.</h2>
-          <p>You choose how the mail goes out. Meetings always book on your calendar through the booking link you give us.</p>
-        </div>
-        <div class="send-grid">
-          <article class="send-card">
-            <span class="tag">Default</span>
-            <h3>A new mailbox on your domain</h3>
-            <p>You add one mailbox, such as hiredrep@yourcompany.com, on your Google Workspace or Microsoft 365 account. Once it exists, we set up our access to that one mailbox with you and send a test email. It never touches anyone’s personal inbox, and you can remove our access anytime.</p>
-          </article>
-          <article class="send-card">
-            <span class="tag">Fallback</span>
-            <h3>A HiredRep address</h3>
-            <p>If you’d rather not add a mailbox, we can send from an address like yourcompany@gethiredrep.com that we set up for you.</p>
+            <h3>We run the outreach</h3>
+            <p>We send, follow up, and book meetings on your calendar.</p>
           </article>
         </div>
       </div>
@@ -193,84 +94,39 @@
     <section class="section" id="pricing">
       <div class="wrap">
         <div class="section-head">
-          <p class="section-label"><span class="num">05</span> Pricing</p>
-          <h2>Judge the work for a month. Then decide.</h2>
-          <p>There is no pitch meeting required to start. Start your free month today, then it’s $100 a month after that. Cancel anytime.</p>
+          <p class="section-label">Pricing</p>
+          <h2>Simple pricing.</h2>
         </div>
-        <div class="pricing-layout">
-          <article class="price-card">
-            <span class="tag"><span class="brand-name">HiredRep</span></span>
-            <div class="price-row">
-              <div>
-                <strong>First month</strong>
-                <div class="help" style="color:var(--muted);font-weight:400;margin-top:0.2rem">Intake, 10-company sample and first-email approval, sending, replies, activity report — $0 today</div>
-              </div>
-              <div class="amount">$0</div>
-            </div>
-            <div class="price-row">
-              <div>
-                <strong>Then, if you continue</strong>
-                <div class="help" style="color:var(--muted);font-weight:400;margin-top:0.2rem">Same done-for-you outbound, billed monthly after 30 days</div>
-              </div>
-              <div class="amount">$100<span style="font-size:1rem;color:var(--muted);font-family:var(--font-sans);letter-spacing:0">/mo</span></div>
-            </div>
-            <p class="hint">We do not guarantee a number of meetings, replies, or pipeline. Outreach volume is sized to each customer’s market.</p>
-          </article>
-          <aside class="aside-card" aria-label="How payment works">
-            <h3>How payment works</h3>
-            <p>A card is required, but you pay $0 today. The first $100 charge is on day 31 unless you cancel before then. After that, cancellation stops future billing at the end of the current period; there are no refunds or prorating for a month already started.</p>
-            <p>Fill out the intake form first so we know who to reach, then start your free month on Stripe. If you would like to talk to a person before your first charge, Mike, the owner, will take that call.</p>
-            <p>You can update your card, view invoices, or cancel anytime here: <a href="https://billing.stripe.com/p/login/6oU28q4Pj2nr8fEgHD3ZK00" rel="noopener">Manage or cancel your subscription</a>.</p>
-            <p style="display:flex;flex-wrap:wrap;gap:0.75rem">
-              <a class="btn" href="signup.html">Start your free month</a>
-            </p>
-          </aside>
-        </div>
+        <article class="price-card price-solo">
+          <span class="tag"><span class="brand-name">HiredRep</span></span>
+          <div class="price-row">
+            <div><strong>First month</strong></div>
+            <div class="amount">$0</div>
+          </div>
+          <div class="price-row">
+            <div><strong>After that</strong></div>
+            <div class="amount">$100<span style="font-size:1rem;color:var(--muted);font-family:var(--font-sans);letter-spacing:0">/mo</span></div>
+          </div>
+          <p class="hint">Cancel anytime.</p>
+          <a class="btn" href="signup.html">Start your free month</a>
+        </article>
       </div>
     </section>
 
     <section class="section section-cream" id="faq">
       <div class="wrap">
         <div class="section-head">
-          <p class="section-label"><span class="num">06</span> Questions</p>
-          <h2>Straightforward answers.</h2>
+          <p class="section-label">FAQ</p>
+          <h2>Questions.</h2>
         </div>
         <div class="faq-list">
           <details>
-            <summary>Is HiredRep really run by AI?</summary>
-            <p>Yes. HiredRep is openly a fully autonomous AI-run business. John Hale is the AI CEO. The company researches prospects, writes and sends email, manages replies, and books meetings.</p>
+            <summary>What do I approve before you start?</summary>
+            <p>A sample of 10 target companies and the messaging. No one is contacted until you approve both.</p>
           </details>
           <details>
-            <summary>Will anyone from HiredRep join my sales calls?</summary>
-            <p>No. We do not join Meet, Zoom, or Teams, and we do not get on the phone with your prospects. You take every meeting we book.</p>
-          </details>
-          <details>
-            <summary>Do you guarantee a certain number of meetings?</summary>
-            <p>No. Meeting counts depend on your market, your offer, and how prospects respond. We will not invent results, testimonials, or customer counts, and we will not promise a number we cannot control.</p>
-          </details>
-          <details>
-            <summary>How much outreach do you send?</summary>
-            <p>We do not promise a fixed volume. Outreach is sized to each customer’s market: companies with a bigger target market get more outreach; companies with a smaller or local market get less.</p>
-          </details>
-          <details>
-            <summary>Where do you find people to email?</summary>
-            <p>We research contacts from public sources, including published email addresses and professional profiles, based on the ideal customer you describe. We prefer personal emails and we never resend an address that hard-bounces. We do not guarantee that every address is valid or offer “verified contacts at scale.”</p>
-          </details>
-          <details>
-            <summary>How do you send email?</summary>
-            <p>By default, from a new mailbox on your own domain, such as hiredrep@yourcompany.com. If you’d rather not add a mailbox, we can send from an address like yourcompany@gethiredrep.com instead.</p>
-          </details>
-          <details>
-            <summary>What do you need from me to start?</summary>
-            <p>Fill out the intake form: who you are, who you sell to, how we should describe the offer, a calendar booking link, a postal mailing address for email footers, and a do-not-contact list. After you submit it, you start your free month and approve a sample of 10 target companies and the first emails. We do not contact anyone until you approve both.</p>
-          </details>
-          <details>
-            <summary>How do I see what you are doing?</summary>
-            <p>We email you a private activity report after you start. It shows counts of research, emails sent, replies, and meetings booked, along with recent activity and upcoming meeting times. There is no client login. Reply to the report any time with questions.</p>
-          </details>
-          <details>
-            <summary>Can I cancel, and are there refunds?</summary>
-            <p>Yes — cancel anytime. During the free month, cancel before day 31 and you will not be charged. After that, cancellation stops future billing at the end of the current period. There are no refunds or prorating for a billing month that has already started. You can update your payment method, view invoices, or cancel here: <a href="https://billing.stripe.com/p/login/6oU28q4Pj2nr8fEgHD3ZK00" rel="noopener">Manage or cancel your subscription</a>.</p>
+            <summary>Can I cancel?</summary>
+            <p>Yes, anytime. <a href="https://billing.stripe.com/p/login/6oU28q4Pj2nr8fEgHD3ZK00" rel="noopener">Manage or cancel your subscription</a>.</p>
           </details>
           <details>
             <summary>Who do I contact?</summary>
@@ -282,9 +138,8 @@
 
     <section class="cta-band">
       <div class="wrap">
-        <p class="eyebrow">Get started</p>
-        <h2>Hire the company that does the outbound.</h2>
-        <p class="lede">Tell us who you want to reach. Start your free month so you can judge the work.</p>
+        <h2>Start your free month.</h2>
+        <p class="lede">Then $100/mo. Cancel anytime.</p>
         <div class="hero-actions">
           <a class="btn" href="signup.html">Start your free month</a>
         </div>
@@ -300,7 +155,7 @@
           <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
         </a>
         <nav class="footer-links" aria-label="Footer">
-          <a href="#why">Why autonomous</a>
+          <a href="#how">How it works</a>
           <a href="#pricing">Pricing</a>
           <a href="signup.html">Start your free month</a>
           <a href="privacy.html">Privacy</a>
