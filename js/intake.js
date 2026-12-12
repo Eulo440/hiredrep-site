@@ -218,7 +218,6 @@
     setVal("ideal_industries", ic.industries || "");
     setVal("ideal_titles", ic.titles || "");
     setVal("ideal_size", ic.size || "");
-    setVal("ideal_geo", ic.geo || "");
     setVal("best_customers", Array.isArray(draft.best_customers) ? draft.best_customers.join("\n") : (draft.best_customers || ""));
     setVal("proof_points", Array.isArray(draft.proof_points) ? draft.proof_points.join("\n") : (draft.proof_points || ""));
     setVal("great_fit", draft.great_fit || "");
@@ -237,7 +236,7 @@
     setVal("fit_reasons", ((draft.fit && draft.fit.reasons) || []).join(" | "));
     setVal("pages_read", ((payload && payload.pages_read) || []).join("\n"));
     setVal("analyze_source", (payload && payload.source) || "");
-    markSuggested(draft.inferred || []);
+    markSuggested((draft.inferred || []).filter(function (id) { return id !== "ideal_geo"; }));
   }
 
   function setAgreeCopy(text) {
@@ -433,7 +432,7 @@
     var reasons = fields.fit_reasons ? String(fields.fit_reasons).split(" | ") : ((payload.prefill && payload.prefill.fit && payload.prefill.fit.reasons) || []);
     var trial = payload.prefill && payload.prefill.fit ? payload.prefill.fit.trial : undefined;
     applyDecision(decision, reasons, trial);
-    var inferred = (payload.prefill && payload.prefill.inferred) || (payload.draft && payload.draft.inferred) || [];
+    var inferred = ((payload.prefill && payload.prefill.inferred) || (payload.draft && payload.draft.inferred) || []).filter(function (id) { return id !== "ideal_geo"; });
     if (inferred.length) markSuggested(inferred);
   }
 
@@ -470,8 +469,25 @@
     return true;
   }
 
+  // Step 1 asks three positioning questions. Their answers ride into the step 2
+  // form as hidden inputs (same names), so autosave and the final submit carry
+  // them. Website research never writes to these.
+  var STEP1_EXTRAS = ["target_customer", "sell_geography", "differentiator"];
+  function syncStep1Extras() {
+    STEP1_EXTRAS.forEach(function (name) {
+      var src = document.getElementById(name);
+      var dst = document.getElementById("f_" + name);
+      if (src && dst) dst.value = src.value || "";
+    });
+  }
+  STEP1_EXTRAS.forEach(function (name) {
+    var el = document.getElementById(name);
+    if (el) el.addEventListener("input", syncStep1Extras);
+  });
+
   startForm.addEventListener("submit", function (event) {
     event.preventDefault();
+    syncStep1Extras();
     setError(startError, "");
     var websiteInput = document.getElementById("website");
     var email = (document.getElementById("status_email").value || "").trim();

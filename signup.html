@@ -61,6 +61,18 @@
                 <label for="status_email">Email <span class="req" aria-hidden="true">*</span></label>
                 <input id="status_email" name="status_email" type="email" autocomplete="email" required aria-describedby="start-error">
               </div>
+              <div class="field">
+                <label for="target_customer">Who is your target customer? (optional)</label>
+                <input id="target_customer" type="text" maxlength="300" placeholder="e.g. Operations leaders at 50–500 person manufacturers">
+              </div>
+              <div class="field">
+                <label for="sell_geography">What geography do you sell into? (optional)</label>
+                <input id="sell_geography" type="text" maxlength="300" placeholder="e.g. Texas and Oklahoma">
+              </div>
+              <div class="field">
+                <label for="differentiator">What's your differentiator? (optional)</label>
+                <input id="differentiator" type="text" maxlength="600" placeholder="e.g. Same-week installs, 20-year warranty">
+              </div>
               <div class="form-actions">
                 <button class="btn" type="submit" id="next-btn">Next</button>
               </div>
@@ -88,7 +100,7 @@
             <input type="hidden" name="resume_token" id="resume_token" value="">
 
             <fieldset>
-              <legend>Company</legend>
+              <legend>Your company</legend>
               <div class="field">
                 <label for="company_name">Company name <span class="req" aria-hidden="true">*</span></label>
                 <input id="company_name" name="company_name" type="text" autocomplete="organization" required>
@@ -98,114 +110,29 @@
                 <input id="website_found" name="website" type="text" inputmode="url" autocapitalize="off" spellcheck="false" required>
               </div>
               <div class="field">
-                <label for="phone">Phone (optional)</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
-              </div>
-              <div class="field">
                 <label for="postal_address">Postal mailing address <span class="req" aria-hidden="true">*</span></label>
                 <span class="help" id="postal_address_help">Appears in email footers (CAN-SPAM). A PO box or PMB is fine.</span>
                 <textarea id="postal_address" name="postal_address" required placeholder="123 Main St, City, ST 00000" aria-describedby="postal_address_help"></textarea>
               </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>What you sell</legend>
               <div class="field">
                 <label for="what_you_sell">What you sell, and to whom <span class="req" aria-hidden="true">*</span></label>
                 <textarea id="what_you_sell" name="what_you_sell" required></textarea>
               </div>
-              <div class="field">
-                <label for="target_customer">Who is your target customer? (optional)</label>
-                <input id="target_customer" name="target_customer" type="text" maxlength="300" placeholder="e.g. Operations leaders at 50–500 person manufacturers">
-              </div>
-              <div class="field">
-                <label for="sell_geography">What geography do you sell into? (optional)</label>
-                <input id="sell_geography" name="sell_geography" type="text" maxlength="300" placeholder="e.g. Texas and Oklahoma">
-              </div>
-              <div class="field">
-                <label for="differentiator">What's your differentiator? (optional)</label>
-                <textarea id="differentiator" name="differentiator" maxlength="600" placeholder="e.g. Same-week installs, 20-year warranty"></textarea>
-              </div>
-              <div class="field">
-                <label for="problem_why_now">Problem you solve, and why buyers act now (optional)</label>
-                <textarea id="problem_why_now" name="problem_why_now"></textarea>
-              
-                <span class="suggest-hint">Suggested, please check</span>
-              </div>
+              <input type="hidden" name="target_customer" id="f_target_customer" value="">
+              <input type="hidden" name="sell_geography" id="f_sell_geography" value="">
+              <input type="hidden" name="differentiator" id="f_differentiator" value="">
+              <input type="hidden" name="ideal_industries" id="ideal_industries" value="">
+              <input type="hidden" name="ideal_titles" id="ideal_titles" value="">
+              <input type="hidden" name="ideal_size" id="ideal_size" value="">
+              <input type="hidden" name="best_customers" id="best_customers" value="">
+              <input type="hidden" name="proof_points" id="proof_points" value="">
+              <input type="hidden" name="great_fit" id="great_fit" value="">
+              <input type="hidden" name="suggested_sender_name" id="suggested_sender_name" value="">
+              <input type="hidden" name="qualified_meeting" id="qualified_meeting" value="">
             </fieldset>
 
             <fieldset>
-              <legend>Ideal customers</legend>
-              <div class="field">
-                <label for="ideal_industries">Industries (optional)</label>
-                <input id="ideal_industries" name="ideal_industries" type="text">
-              
-                <span class="suggest-hint">Suggested, please check</span>
-              </div>
-              <div class="grid-2">
-                <div class="field">
-                  <label for="ideal_titles">Titles (optional)</label>
-                  <input id="ideal_titles" name="ideal_titles" type="text">
-                
-                <span class="suggest-hint">Suggested, please check</span>
-              </div>
-                <div class="field">
-                  <label for="ideal_size">Company size (optional)</label>
-                  <input id="ideal_size" name="ideal_size" type="text">
-                
-                <span class="suggest-hint">Suggested, please check</span>
-              </div>
-              </div>
-              <div class="field">
-                <label for="ideal_geo">Geography (optional)</label>
-                <input id="ideal_geo" name="ideal_geo" type="text">
-              
-                <span class="suggest-hint">Suggested, please check</span>
-              </div>
-              <div class="field">
-                <label for="best_customers">Best current customers (optional)</label>
-                <span class="help" id="best_customers_help">A few names and websites. We use these to find lookalikes.</span>
-                <textarea id="best_customers" name="best_customers" placeholder="Acme Plumbing — acmeplumbing.example" aria-describedby="best_customers_help"></textarea>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Who is a fit</legend>
-              <div class="field">
-                <label for="great_fit">Great-fit companies (optional)</label>
-                <textarea id="great_fit" name="great_fit"></textarea>
-                <span class="suggest-hint">Suggested, please check</span>
-              </div>
-              <div class="field">
-                <label for="bad_fit">Poor-fit companies (optional)</label>
-                <textarea id="bad_fit" name="bad_fit"></textarea>
-                <span class="suggest-hint">Suggested, please check</span>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Proof points</legend>
-              <div class="field">
-                <label for="proof_points">Proof points from your site (optional)</label>
-                <span class="help" id="proof_points_help">Only claims that appear on your website. We will not invent any.</span>
-                <textarea id="proof_points" name="proof_points" aria-describedby="proof_points_help"></textarea>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Sender</legend>
-              <div class="field">
-                <label for="suggested_sender_name">Sender name on outbound (optional)</label>
-                <input id="suggested_sender_name" name="suggested_sender_name" type="text" placeholder="Jordan Hale" autocomplete="name">
-              </div>
-              <div class="field">
-                <label for="never_say_or_claim">Anything we should never say or claim? (optional)</label>
-                <textarea id="never_say_or_claim" name="never_say_or_claim" placeholder="For example: don't mention pricing, or don't name competitors."></textarea>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Meetings</legend>
+              <legend>Meetings and sending</legend>
               <div class="grid-2">
                 <div class="field">
                   <label for="meeting_owner_name">Who takes meetings <span class="req" aria-hidden="true">*</span></label>
@@ -222,16 +149,6 @@
                 <input id="calendar_link" name="calendar_link" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://calendly.com/you" required aria-describedby="calendar_link_help">
               </div>
               <div class="field">
-                <label for="qualified_meeting">What counts as a qualified meeting? <span class="req" aria-hidden="true">*</span></label>
-                <textarea id="qualified_meeting" name="qualified_meeting" required placeholder="A facilities or property lead with a live site, ready to talk this quarter."></textarea>
-              
-                <span class="suggest-hint">Suggested, please check</span>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Sending</legend>
-              <div class="field">
                 <fieldset class="sending-preference">
                   <legend>Sending preference <span class="req" aria-hidden="true">*</span></legend>
                   <div class="choices">
@@ -245,11 +162,6 @@
                     </label>
                   </div>
                 </fieldset>
-              </div>
-              <div class="field">
-                <label for="dnc_list">Do-not-contact list (optional)</label>
-                <span class="help" id="dnc_list_help">Companies or domains we must never email. Leave as none if you have no one to exclude.</span>
-                <textarea id="dnc_list" name="dnc_list" placeholder="none" aria-describedby="dnc_list_help">none</textarea>
               </div>
             </fieldset>
 
@@ -297,6 +209,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=4"></script>
-  <script src="js/intake.js?v=13"></script>
+  <script src="js/intake.js?v=15"></script>
 </body>
 </html>
