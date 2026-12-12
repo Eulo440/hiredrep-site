@@ -50,9 +50,6 @@
     <section class="intake">
       <div class="wrap">
         <div id="step-1" class="intake-step">
-          <div class="notice" role="note">
-            <p>Enter the information below to begin your onboarding process.</p>
-          </div>
           <form id="start-form">
             <fieldset>
               <legend>Your company</legend>
@@ -116,6 +113,18 @@
               <div class="field">
                 <label for="what_you_sell">What you sell, and to whom <span class="req" aria-hidden="true">*</span></label>
                 <textarea id="what_you_sell" name="what_you_sell" required></textarea>
+              </div>
+              <div class="field">
+                <label for="target_customer">Who is your target customer? (optional)</label>
+                <input id="target_customer" name="target_customer" type="text" maxlength="300" placeholder="e.g. Operations leaders at 50–500 person manufacturers">
+              </div>
+              <div class="field">
+                <label for="sell_geography">What geography do you sell into? (optional)</label>
+                <input id="sell_geography" name="sell_geography" type="text" maxlength="300" placeholder="e.g. Texas and Oklahoma">
+              </div>
+              <div class="field">
+                <label for="differentiator">What's your differentiator? (optional)</label>
+                <textarea id="differentiator" name="differentiator" maxlength="600" placeholder="e.g. Same-week installs, 20-year warranty"></textarea>
               </div>
               <div class="field">
                 <label for="problem_why_now">Problem you solve, and why buyers act now (optional)</label>
