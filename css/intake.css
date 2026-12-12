@@ -61,3 +61,6 @@
   height: 1.15rem;
   margin: 0.2rem 0 0;
 }
+
+.fit-line { font-size: 1.15rem; font-weight: 600; margin: 0 0 1rem; }
+#qualify-form .check { margin-top: 0.5rem; }

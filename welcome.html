@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>You're in — HiredRep</title>
-  <meta name="description" content="Your HiredRep free month has started. Tell us who to reach so we can begin outbound.">
+  <title>Dial in your first campaign — HiredRep</title>
+  <meta name="description" content="Finish setting up your first HiredRep campaign.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -26,7 +26,7 @@
         <a href="index.html#pricing">Pricing</a>
         <a href="index.html#faq">FAQ</a>
         <a href="dashboard.html">Sample report</a>
-        <a class="btn btn-sm" href="signup.html?paid=1">Tell us who to reach</a>
+        <a class="btn btn-sm" href="mailto:john@hiredrep.ai">Questions? Email us</a>
       </nav>
     </div>
   </header>
@@ -35,20 +35,15 @@
     <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">You're in</p>
-        <h1>Now tell us who to reach.</h1>
-        <p class="lede">Your free month has started — card on file, $0 today. The first $100 charge is on day 31 unless you cancel before then. </p>
+        <h1>Before we run your first campaign, let's dial it in.</h1>
+        <p class="lede" id="welcome-status">Opening your setup...</p>
       </div>
     </section>
-    <section class="section">
+    <section class="section" id="welcome-fallback" hidden>
       <div class="wrap">
         <div class="aside-card" style="max-width:36rem">
           <h2 class="visually-hidden">Next step</h2>
-          <h3>One more step if you have not already</h3>
-          <p>If you already submitted the intake, you're all set — John will email you from <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a> within one business day.</p>
-          <p class="hero-actions" style="margin-top:1rem">
-            <a class="btn" id="welcome-intake" href="signup.html?paid=1">Continue to the intake</a>
-            <a class="btn btn-secondary" href="index.html">Back to home</a>
-          </p>
+          <p>We'll email you a link to finish setup. You can also email <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a>.</p>
           <p class="fine-print">Need to update your card or cancel? <a href="https://billing.stripe.com/p/login/6oU28q4Pj2nr8fEgHD3ZK00" rel="noopener">Manage or cancel your subscription</a>.</p>
         </div>
       </div>
@@ -75,5 +70,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=4"></script>
+  <script src="js/welcome.js?v=2"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css?v=4">
-  <link rel="stylesheet" href="css/intake.css?v=4">
+  <link rel="stylesheet" href="css/intake.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,9 +41,9 @@
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
-        <p class="eyebrow">Free first month</p>
-        <h1>Start your HiredRep onboarding</h1>
-        <p class="lede">First month free, then $100/mo. Cancel anytime.</p>
+        <p class="eyebrow" id="hero-eyebrow">Free first month</p>
+        <h1 id="hero-title">Start your HiredRep onboarding</h1>
+        <p class="lede" id="hero-lede">First month free, then $100/mo. Cancel anytime.</p>
       </div>
     </section>
 
@@ -93,8 +93,30 @@
           </div>
         </div>
 
+        <div id="step-qualified" class="intake-step intake-hidden">
+          <form id="qualify-form">
+            <fieldset>
+              <legend>You're a fit</legend>
+              <p id="fit-banner" class="fit-line" role="status" tabindex="-1">You're a fit. Start your free month.</p>
+              <div class="field">
+                <label for="q_company_name">Company name <span class="req" aria-hidden="true">*</span></label>
+                <input id="q_company_name" type="text" autocomplete="organization" required>
+              </div>
+              <label class="check">
+                <input type="checkbox" name="agree_service" id="agree_service" value="yes" required>
+                <span id="agree-copy">I understand that HiredRep is an AI-run outbound service, that I will take the meetings it books, and that starting the free month on Stripe requires a card ($0 today, then $100 a month after 30 days unless I cancel before then). I can cancel anytime; no refunds on months already started. HiredRep only emails business contacts in the United States.</span>
+              </label>
+              <div class="form-actions">
+                <button class="btn" type="submit" id="checkout-btn">Start your free month</button>
+              </div>
+              <p class="fine-print" id="pay-note">Card required. You pay $0 today. Your first $100 charge is on day 31, and you can cancel anytime before then from your account.</p>
+              <p id="checkout-error" class="login-error" hidden aria-live="assertive"></p>
+              <p class="fine-print" id="already-paid" hidden>Already finished checkout? <a id="already-paid-link" href="signup.html">Continue to setup</a></p>
+            </fieldset>
+          </form>
+        </div>
+
         <div id="step-2" class="intake-step intake-hidden">
-          <div id="fit-banner" class="notice fit-note" role="status" tabindex="-1"></div>
           <form id="intake-form">
             <input type="hidden" name="fit_decision" id="fit_decision" value="">
             <input type="hidden" name="fit_reasons" id="fit_reasons" value="">
@@ -170,18 +192,10 @@
               </div>
             </fieldset>
 
-            <fieldset id="agree-box">
-              <legend>Before you go</legend>
-              <label class="check">
-                <input type="checkbox" name="agree_service" id="agree_service" value="yes" required>
-                <span id="agree-copy">I understand that HiredRep is an AI-run outbound service, that I will take the meetings it books, and that starting the free month on Stripe requires a card ($0 today, then $100 a month after 30 days unless I cancel before then). I can cancel anytime; no refunds on months already started. HiredRep only emails business contacts in the United States.</span>
-              </label>
-              <div class="form-actions">
-                <button class="btn" type="submit" id="submit-btn">Submit and start your free month</button>
-              </div>
-              <p class="fine-print" id="pay-note">Card required. You pay $0 today. Your first $100 charge is on day 31, and you can cancel anytime before then from your account.</p>
-              <p id="submit-error" class="login-error" hidden aria-live="assertive"></p>
-            </fieldset>
+            <div class="form-actions">
+              <button class="btn" type="submit" id="submit-btn">Finish setup</button>
+            </div>
+            <p id="submit-error" class="login-error" hidden aria-live="assertive"></p>
           </form>
         </div>
 
@@ -214,6 +228,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=4"></script>
-  <script src="js/intake.js?v=16"></script>
+  <script src="js/intake.js?v=17"></script>
 </body>
 </html>

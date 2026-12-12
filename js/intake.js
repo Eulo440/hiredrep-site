@@ -35,6 +35,7 @@
   var step1 = document.getElementById("step-1");
   var stepReading = document.getElementById("step-reading");
   var step2 = document.getElementById("step-2");
+  var stepQualified = document.getElementById("step-qualified");
   var stepResult = document.getElementById("step-result");
   var startError = document.getElementById("start-error");
   var intakeForm = document.getElementById("intake-form");
@@ -44,10 +45,10 @@
   var lastAutosaveAt = 0;
 
   function show(el) {
-    [step1, stepReading, step2, stepResult].forEach(function (n) {
-      n.classList.toggle("intake-hidden", n !== el);
+    [step1, stepReading, stepQualified, step2, stepResult].forEach(function (n) {
+      if (n) n.classList.toggle("intake-hidden", n !== el);
     });
-    if (el === step2) {
+    if (el === stepQualified) {
       var banner = document.getElementById("fit-banner");
       if (banner) {
         if (!banner.hasAttribute("tabindex")) banner.setAttribute("tabindex", "-1");
@@ -244,56 +245,72 @@
     if (el) el.textContent = text;
   }
 
+  // Only "accept" and "returning" reach the qualified screen. Decline and
+  // review are screened out on step 1 (see screenOut).
   function applyDecision(decision, reasons, trial) {
     var banner = document.getElementById("fit-banner");
-    var submitBtn = document.getElementById("submit-btn");
+    var btn = document.getElementById("checkout-btn");
     var payNote = document.getElementById("pay-note");
-    var agree = document.getElementById("agree_service");
-    reasons = reasons || [];
-    if (decision === "decline") {
-      banner.innerHTML = "<p>HiredRep is not a fit for this company, so we will not start a free month or take a card.</p>";
-      submitBtn.textContent = "Send this note";
-      payNote.hidden = true;
-      agree.required = false;
-      setAgreeCopy(AGREE_TRIAL);
-      return;
-    }
-    if (decision === "review") {
-      banner.innerHTML = trial === false
-        ? "<p>Thanks — we'll confirm within one business day. There is no free month on this signup, and there is no charge now.</p>"
-        : "<p>Thanks — we'll confirm within one business day. There is no charge now.</p>";
-      submitBtn.textContent = "Send these details";
-      payNote.hidden = true;
-      agree.required = false;
-      setAgreeCopy(AGREE_TRIAL);
-      return;
-    }
     if (decision === "returning") {
-      banner.innerHTML = "<p>This company has already used its free month. You can start HiredRep at $100 a month with no trial.</p>";
-      submitBtn.textContent = "Submit and start at $100 a month";
-      payNote.hidden = false;
-      payNote.textContent = "Card required. You will be charged $100 today, then $100 a month. You can cancel anytime from your account.";
-      agree.required = true;
+      if (banner) banner.textContent = "You're a fit. This company has already used its free month, so HiredRep starts at $100 a month with no trial.";
+      if (btn) btn.textContent = "Start at $100 a month";
+      if (payNote) payNote.textContent = "Card required. You will be charged $100 today, then $100 a month. You can cancel anytime from your account.";
       setAgreeCopy(AGREE_NO_TRIAL);
       return;
     }
-    banner.innerHTML = "<p>Here's what we found. Check the details below, fill in anything missing, and start your free month.</p>";
-    submitBtn.textContent = "Submit and start your free month";
-    payNote.hidden = false;
-    payNote.textContent = "Card required. You pay $0 today. Your first $100 charge is on day 31, and you can cancel anytime before then from your account.";
-    agree.required = true;
+    if (banner) banner.textContent = "You're a fit. Start your free month.";
+    if (btn) btn.textContent = "Start your free month";
+    if (payNote) payNote.textContent = "Card required. You pay $0 today. Your first $100 charge is on day 31, and you can cancel anytime before then from your account.";
     setAgreeCopy(AGREE_TRIAL);
   }
 
-  function showFallback(website, email, message) {
-    var reasons = ["Site reading failed; short form used."];
-    fillDraft(website, email, { website: website, draft: { fit: { decision: "review", reasons: reasons } }, source: "fallback" });
-    applyDecision("review", reasons);
-    var detail = escapeHtml(message || "We could not finish reading that website.");
-    document.getElementById("fit-banner").innerHTML =
-      "<p>" + detail + " Fill in this form to continue. We'll confirm within one business day. There is no charge now.</p>";
+  function isQualified(decision) {
+    return decision === "accept" || decision === "returning";
+  }
+
+  function showQualified() {
+    var q = document.getElementById("q_company_name");
+    var c = document.getElementById("company_name");
+    if (q && c && !q.value) q.value = c.value || "";
+    show(stepQualified);
+  }
+
+  // Decline or manual review: save what we have (no card) and show the result.
+  function screenOut(decision) {
+    setVal("fit_decision", decision);
+    var data = collectPayload();
+    data.stage = "screened";
+    return saveIntake(data).then(function () {
+      submittedOk = true;
+      showSavedResult(decision);
+    });
+  }
+
+  function enterQuestionnaire() {
+    var eyebrow = document.getElementById("hero-eyebrow");
+    var title = document.getElementById("hero-title");
+    var lede = document.getElementById("hero-lede");
+    if (eyebrow) eyebrow.textContent = "You're in";
+    if (title) title.textContent = "Before we run your first campaign, let's dial it in.";
+    if (lede) lede.hidden = true;
+    document.title = "Dial in your first campaign — HiredRep";
     show(step2);
-    savePartial({ website: website, email: email, source: "step1-fallback" });
+  }
+
+  function checkoutUrl(link, token, email) {
+    var params = [];
+    if (/^[a-f0-9]{32}$/i.test(token || "")) params.push("client_reference_id=" + encodeURIComponent(token));
+    if (email) params.push("prefilled_email=" + encodeURIComponent(email));
+    if (!params.length) return link;
+    return link + (link.indexOf("?") >= 0 ? "&" : "?") + params.join("&");
+  }
+
+  function showFallback(website, email, message) {
+    var reasons = ["Site reading failed; manual review."];
+    fillDraft(website, email, { website: website, draft: { fit: { decision: "review", reasons: reasons } }, source: "fallback" });
+    savePartial({ website: website, email: email, source: "step1-fallback" }).then(function () {
+      screenOut("review");
+    });
   }
 
   ["website", "website_found", "calendar_link"].forEach(function (id) {
@@ -432,6 +449,11 @@
     var reasons = fields.fit_reasons ? String(fields.fit_reasons).split(" | ") : ((payload.prefill && payload.prefill.fit && payload.prefill.fit.reasons) || []);
     var trial = payload.prefill && payload.prefill.fit ? payload.prefill.fit.trial : undefined;
     applyDecision(decision, reasons, trial);
+    ["target_customer", "sell_geography", "differentiator", "avg_deal_size"].forEach(function (name) {
+      var src = document.getElementById(name);
+      var dst = document.getElementById("f_" + name);
+      if (src && dst && dst.value && !src.value) src.value = dst.value;
+    });
     var inferred = ((payload.prefill && payload.prefill.inferred) || (payload.draft && payload.draft.inferred) || []).filter(function (id) { return id !== "ideal_geo"; });
     if (inferred.length) markSuggested(inferred);
   }
@@ -452,6 +474,12 @@
           return;
         }
         setResumeToken(out.data.token || token);
+        if (out.data.status === "complete" && out.data.paid && out.data.stage !== "done") {
+          // Approved after manual review and paid: open the questionnaire.
+          applyResumePayload(out.data);
+          enterQuestionnaire();
+          return;
+        }
         if (out.data.status === "complete") {
           document.getElementById("result-title").textContent = "We already have your intake.";
           document.getElementById("result-body").textContent =
@@ -460,7 +488,25 @@
           return;
         }
         applyResumePayload(out.data);
-        show(step2);
+        var stage = out.data.stage || "";
+        var dec = document.getElementById("fit_decision").value || "";
+        var paidParam = params.get("paid") === "1";
+        if (stage === "paid" || out.data.paid || (stage === "checkout" && paidParam)) {
+          // Paid (webhook), or back from Stripe's success page: detailed questionnaire.
+          enterQuestionnaire();
+        } else if (isQualified(dec) || stage === "checkout") {
+          // Qualified but payment not confirmed: offer checkout again, plus a
+          // way into setup for anyone who did finish checkout.
+          showQualified();
+          if (stage === "checkout") {
+            var note = document.getElementById("already-paid");
+            var link = document.getElementById("already-paid-link");
+            if (link) link.setAttribute("href", "signup.html?resume=" + encodeURIComponent(out.data.token || token) + "&paid=1");
+            if (note) note.hidden = false;
+          }
+        } else {
+          show(step1);
+        }
       })
       .catch(function () {
         setError(startError, "We could not load your saved form. Enter your website and email to start again.");
@@ -511,11 +557,27 @@
       var decision = (out.data.draft && out.data.draft.fit && out.data.draft.fit.decision) || "review";
       var reasons = (out.data.draft && out.data.draft.fit && out.data.draft.fit.reasons) || [];
       var trial = out.data.draft && out.data.draft.fit ? out.data.draft.fit.trial : undefined;
-      applyDecision(decision, reasons, trial);
-      show(step2);
-      savePartial({ website: website, email: email, prefill: out.data.draft || null, source: "step1" });
+      setVal("fit_decision", decision);
+      if (isQualified(decision)) {
+        applyDecision(decision, reasons, trial);
+        showQualified();
+        savePartial({ website: website, email: email, prefill: out.data.draft || null, source: "step1" });
+      } else {
+        savePartial({ website: website, email: email, prefill: out.data.draft || null, source: "step1" }).then(function () {
+          screenOut(decision);
+        });
+      }
     });
   });
+
+  function step1Answers() {
+    var out = {};
+    ["target_customer", "sell_geography", "differentiator", "avg_deal_size"].forEach(function (name) {
+      var el = document.getElementById(name);
+      out[name] = el ? (el.value || "").trim() : "";
+    });
+    return out;
+  }
 
   function postAnalyze(website, email) {
     return analyzeOnce(website, email, 25000).then(function (out) {
@@ -542,7 +604,7 @@
     return fetch(apiUrl("/analyze"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ website: website, email: email }),
+      body: JSON.stringify({ website: website, email: email, answers: step1Answers() }),
       signal: controller.signal,
     }).then(function (res) {
       return res.json().then(function (data) {
@@ -621,6 +683,7 @@
     submitting = true;
     submitBtn.disabled = true;
 
+    data.stage = "questionnaire";
     saveIntake(data).then(function (saved) {
       if (!saved || !saved.ok) {
         setError(err, "We could not save your details just now. Please email john@hiredrep.ai or try again.");
@@ -630,17 +693,56 @@
       }
       submittedOk = true;
       if (autosaveTimer) clearTimeout(autosaveTimer);
-      if (decision === "accept" || decision === "returning") {
-        var already = saved.already;
-        var link = decision === "returning" || already ? STRIPE_NO_TRIAL_LINK : STRIPE_LINK;
-        window.location.href = link;
-        return;
-      }
-      showSavedResult(decision);
+      try { localStorage.removeItem("hr_resume_token"); } catch (e) { /* ignore */ }
+      document.getElementById("result-title").textContent = "You're all set.";
+      document.getElementById("result-body").textContent =
+        "We'll email you from john@hiredrep.ai within one business day with a sample of 10 target companies and your first emails to approve. Nothing goes out until you approve them.";
+      show(stepResult);
       submitting = false;
       submitBtn.disabled = false;
     });
   });
+
+  // Qualified screen: save the intake (step 1 answers included), then go to Stripe.
+  var qualifyForm = document.getElementById("qualify-form");
+  var checkingOut = false;
+  // Back button from Stripe restores this page from the back/forward cache:
+  // re-enable the checkout button.
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) return;
+    checkingOut = false;
+    var btn = document.getElementById("checkout-btn");
+    if (btn) btn.disabled = false;
+  });
+  if (qualifyForm) {
+    qualifyForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (checkingOut) return;
+      var err = document.getElementById("checkout-error");
+      var btn = document.getElementById("checkout-btn");
+      setError(err, "");
+      if (!qualifyForm.reportValidity()) return;
+      var decision = document.getElementById("fit_decision").value || "review";
+      if (!isQualified(decision)) return;
+      setVal("company_name", (document.getElementById("q_company_name").value || "").trim());
+      var data = collectPayload();
+      data.stage = "checkout";
+      data.agree_service = "yes";
+      checkingOut = true;
+      btn.disabled = true;
+      saveIntake(data).then(function (saved) {
+        if (!saved || !saved.ok) {
+          setError(err, "We could not save your details just now. Please email john@hiredrep.ai or try again.");
+          checkingOut = false;
+          btn.disabled = false;
+          return;
+        }
+        var link = decision === "returning" || saved.already ? STRIPE_NO_TRIAL_LINK : STRIPE_LINK;
+        try { localStorage.setItem("hr_resume_token", resumeToken || ""); } catch (e) { /* ignore */ }
+        window.location.href = checkoutUrl(link, resumeToken, currentEmail());
+      });
+    });
+  }
 
   if (intakeForm) {
     intakeForm.addEventListener("blur", function (event) {
