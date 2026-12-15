@@ -1,7 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hiredrep.ai/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hiredrep.ai/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
   <url><loc>https://hiredrep.ai/signup.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://hiredrep.ai/privacy.html</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
   <url><loc>https://hiredrep.ai/terms.html</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
+  <url><loc>https://hiredrep.ai/how-it-works/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hiredrep.ai/pricing/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hiredrep.ai/industries/agencies/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/industries/msp-it-services/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/industries/staffing-recruiting/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/industries/commercial-cleaning/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/industries/accounting-firms/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/industries/consultants-fractional-executives/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/industries/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hiredrep.ai/compare/hiredrep-vs-hiring-an-sdr/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/compare/hiredrep-vs-diy-cold-email-tools/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/compare/hiredrep-vs-lead-generation-agencies/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/compare/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hiredrep.ai/resources/how-to-write-a-cold-email/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/resources/how-many-follow-up-emails/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/resources/cold-email-deliverability-basics/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/resources/can-spam-cold-email-b2b/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/resources/build-a-b2b-target-list/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/resources/how-to-choose-a-cold-email-service/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hiredrep.ai/resources/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
 </urlset>

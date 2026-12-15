@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CBBD7RN64V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CBBD7RN64V');
+  </script>
+  <title>Cold Email Deliverability Basics: SPF, DKIM, DMARC and Warm-Up</title>
+  <meta name="description" content="A plain-English guide to cold email deliverability: SPF, DKIM and DMARC records, sending from a dedicated mailbox, ramping up slowly, bounces and spam complaints.">
+  <link rel="canonical" href="https://hiredrep.ai/resources/cold-email-deliverability-basics/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1b3d34">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HiredRep">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Cold Email Deliverability Basics: SPF, DKIM, DMARC and Warm-Up">
+  <meta property="og:description" content="A plain-English guide to cold email deliverability: SPF, DKIM and DMARC records, sending from a dedicated mailbox, ramping up slowly, bounces and spam complaints.">
+  <meta property="og:url" content="https://hiredrep.ai/resources/cold-email-deliverability-basics/">
+  <meta property="og:image" content="https://hiredrep.ai/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HiredRep: outbound sales email, done for you">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cold Email Deliverability Basics: SPF, DKIM, DMARC and Warm-Up">
+  <meta name="twitter:description" content="A plain-English guide to cold email deliverability: SPF, DKIM and DMARC records, sending from a dedicated mailbox, ramping up slowly, bounces and spam complaints.">
+  <meta name="twitter:image" content="https://hiredrep.ai/assets/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/InstrumentSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/content.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hiredrep.ai/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://hiredrep.ai/resources/"}, {"@type": "ListItem", "position": 3, "name": "Deliverability basics", "item": "https://hiredrep.ai/resources/cold-email-deliverability-basics/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cold email deliverability basics: SPF, DKIM, DMARC and ramping up", "description": "A plain-English guide to cold email deliverability: SPF, DKIM and DMARC records, sending from a dedicated mailbox, ramping up slowly, bounces and spam complaints.", "mainEntityOfPage": "https://hiredrep.ai/resources/cold-email-deliverability-basics/", "image": "https://hiredrep.ai/assets/og-image.png", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en-US", "author": {"@id": "https://hiredrep.ai/#org"}, "publisher": {"@id": "https://hiredrep.ai/#org"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are SPF, DKIM and DMARC?", "acceptedAnswer": {"@type": "Answer", "text": "They are DNS records that let receiving servers verify an email really comes from your domain. SPF lists approved senders, DKIM signs messages, and DMARC sets the policy and sends reports."}}, {"@type": "Question", "name": "Should I send cold email from my main mailbox?", "acceptedAnswer": {"@type": "Answer", "text": "It is safer to use a dedicated mailbox so any reputation issue does not affect your regular business email."}}, {"@type": "Question", "name": "How fast should I increase sending volume?", "acceptedAnswer": {"@type": "Answer", "text": "Gradually. Start with a few emails a day and raise the number over weeks while watching bounces and complaints."}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="/" aria-label="HiredRep.ai home">
+        <img class="logo-mark" src="/assets/mark.svg" alt="">
+        <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/industries/">Industries</a>
+        <a href="/resources/" aria-current="page">Resources</a>
+        <a class="btn btn-sm" href="/signup.html">Launch your first campaign</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero"><div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/resources/">Resources</a> <span>/</span> <span aria-current="page">Deliverability basics</span></nav>
+      <p class="eyebrow">Resource</p>
+      <h1 class="h1-wide">Cold email deliverability basics: SPF, DKIM, DMARC and ramping up</h1>
+      <p class="lede">Deliverability means whether your email lands in the inbox instead of spam. For small senders it comes down to a few basics done carefully.</p>
+      <p class="meta">Updated 2026-12-14 · By HiredRep</p>
+    </div></section>
+    <div class="wrap prose">
+
+<h2>Authenticate your domain</h2>
+<p>Three DNS records help receiving mail servers confirm your email is genuinely from you:</p>
+<ul>
+<li><strong>SPF</strong> lists the servers allowed to send email for your domain.</li>
+<li><strong>DKIM</strong> adds a cryptographic signature to each message so the receiver can check it has not been altered.</li>
+<li><strong>DMARC</strong> tells receivers what to do when SPF or DKIM checks fail, and sends you reports. A common starting point is a policy that only monitors, tightened over time.</li>
+</ul>
+<p>Major mailbox providers expect authentication from bulk senders, and it helps smaller senders too. Your email provider's admin documentation walks through each record. Free checkers can test whether yours are set up.</p>
+
+<h2>Use a dedicated mailbox</h2>
+<p>Send cold outreach from a dedicated mailbox, not the one you use for day-to-day mail and invoices. That keeps any reputation problem from affecting your main inbox. HiredRep's default is a dedicated mailbox you create on your own domain, with access you can remove at any time.</p>
+
+<h2>Ramp up slowly</h2>
+<p>A new mailbox has no sending history. Start with a handful of emails a day and raise the number gradually over weeks. Sudden spikes from a new address look like spam to filters. Warm-up tools exist, but sending real, relevant email in low volume is the more reliable foundation.</p>
+
+<h2>Watch bounces and complaints</h2>
+<ul>
+<li><strong>Bounces</strong> happen when an address does not exist. A high bounce rate damages reputation. Check addresses before sending and remove any that bounce. HiredRep stops sending if bounces climb.</li>
+<li><strong>Spam complaints</strong> happen when a recipient clicks "report spam." Google's published guidance for bulk senders asks them to keep the spam rate low, below 0.1 percent and never at or above 0.3 percent. Relevant targeting and an easy opt-out are the best protection. HiredRep stops all sending after a spam complaint.</li>
+</ul>
+
+<h2>Write like a person</h2>
+<ul>
+<li>Plain text or very light formatting.</li>
+<li>Few or no links, and no tracking pixels in a first email.</li>
+<li>No attachments.</li>
+<li>No deceptive subject lines, no spammy phrasing.</li>
+<li>One clear ask.</li>
+</ul>
+
+<h2>Make opting out easy</h2>
+<p>A visible, working way to opt out reduces spam complaints and is a legal requirement for commercial email. See <a href="/resources/can-spam-cold-email-b2b/">CAN-SPAM basics for B2B cold email</a>.</p>
+
+<h2>A simple checklist</h2>
+<ol>
+<li>SPF, DKIM and DMARC set up and passing.</li>
+<li>A dedicated mailbox, not your main one.</li>
+<li>Start low, increase gradually.</li>
+<li>Verified, relevant recipients only.</li>
+<li>Short plain emails with an opt-out and postal address.</li>
+<li>Honor opt-outs immediately.</li>
+<li>Stop if bounces or complaints rise.</li>
+</ol>
+<div class="callout"><p>HiredRep checks your sending domain's SPF, DKIM and DMARC before the first send and tells you if a record is missing. See <a href="/how-it-works/">how it works</a>. This guide is general information, not a guarantee of inbox placement.</p></div>
+
+    </div>
+    <section class="section section-cream faq-wrap"><div class="wrap"><div class="section-head"><p class="section-label">FAQ</p><h2>Questions.</h2></div><div class="faq-list"><details><summary>What are SPF, DKIM and DMARC?</summary><p>They are DNS records that let receiving servers verify an email really comes from your domain. SPF lists approved senders, DKIM signs messages, and DMARC sets the policy and sends reports.</p></details><details><summary>Should I send cold email from my main mailbox?</summary><p>It is safer to use a dedicated mailbox so any reputation issue does not affect your regular business email.</p></details><details><summary>How fast should I increase sending volume?</summary><p>Gradually. Start with a few emails a day and raise the number over weeks while watching bounces and complaints.</p></details></div></div></section>
+    <div class="wrap related"><h2>Keep reading</h2><ul><li><a href="/resources/can-spam-cold-email-b2b/">CAN-SPAM basics for B2B cold email</a></li><li><a href="/resources/how-to-write-a-cold-email/">How to write a B2B cold email</a></li><li><a href="/compare/hiredrep-vs-diy-cold-email-tools/">HiredRep vs DIY cold email tools</a></li></ul></div>
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Launch your first campaign.</h2>
+        <p class="lede">First month free. Then $100/mo. Cancel anytime.</p>
+        <div class="hero-actions"><a class="btn" href="/signup.html">Launch your first campaign</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <a class="logo" href="/" aria-label="HiredRep.ai home">
+          <img class="logo-mark" src="/assets/mark.svg" alt="">
+          <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
+        </a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/how-it-works/">How it works</a>
+          <a href="/pricing/">Pricing</a>
+          <a href="/industries/">Industries</a>
+          <a href="/compare/">Compare</a>
+          <a href="/resources/">Resources</a>
+          <a href="/signup.html">Launch your first campaign</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a>
+        </nav>
+      </div>
+      <p class="footer-meta">© 2026 HiredRep LLC · Veteran-owned business · 395 Sawdust Rd PMB 6068, Spring, TX 77380 · <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a></p>
+    </div>
+  </footer>
+  <script src="/js/main.js?v=4"></script>
+</body>
+</html>
