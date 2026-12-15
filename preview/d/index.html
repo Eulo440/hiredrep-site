@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HiredRep — Outbound sales email, done for you · Preview D</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<style>
+@font-face{font-family:"Fraunces";src:url("/fonts/Fraunces-Variable.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("/fonts/Fraunces-Italic-Variable.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("/fonts/InstrumentSans-Variable.woff2") format("woff2");font-weight:400 700;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased;font-size:1.0625rem;line-height:1.6}
+.wrap{width:min(var(--wrap,72rem),100% - 2.5rem);margin-inline:auto}
+.skip-link{position:absolute;left:1rem;top:-3rem;z-index:99;padding:.5rem .8rem;border-radius:.5rem;background:#000;color:#fff}
+.skip-link:focus{top:1rem}
+h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.025em}
+img,svg,canvas{display:block;max-width:100%}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:4.25rem}
+.logo{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:700;font-size:1.15rem;color:inherit}
+.logo-mark{width:30px;height:30px;border-radius:8px}
+.site-nav{display:flex;align-items:center;gap:1.5rem}
+.site-nav a{text-decoration:none;font-size:.95rem}
+.nav-toggle{display:none;border-radius:.6rem;width:44px;height:40px;padding:0;cursor:pointer;background:transparent}
+.nav-toggle span{display:block;width:18px;height:2px;margin:4px auto;transition:transform .2s;background:currentColor}
+.nav-toggle[aria-expanded=true] span:first-child{transform:translateY(3px) rotate(45deg)}
+.nav-toggle[aria-expanded=true] span:last-child{transform:translateY(-3px) rotate(-45deg)}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem}
+.footer-links{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem}
+.footer-links a{text-decoration:none;font-size:.92rem}
+.footer-meta{font-size:.85rem;margin:1.8rem 0 0}
+.faq-list{max-width:44rem;margin:0 auto;display:grid;gap:.8rem}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+summary::-webkit-details-marker{display:none}
+.price-row{display:flex;justify-content:space-between;align-items:baseline}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:820px){
+ .nav-toggle{display:block}
+ .site-nav{position:fixed;left:0;right:0;top:4.25rem;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.25rem 1.3rem;transform:translateY(-130%);transition:transform .25s;z-index:-1}
+ .site-nav.is-open{transform:none}
+ .site-nav a{padding:.85rem 0}
+ .site-nav .btn{margin-top:1rem;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+:root{--bg:#f7f4ff;--ink:#1a1433;--ink2:#4a4466;--muted:#6b6585;--violet:#6b3cff;--pink:#ff3d8b;--orange:#ff8a3d;--line:#e4def5;--grad:linear-gradient(100deg,#6b3cff,#c13cff 40%,#ff3d8b 70%,#ff8a3d);--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(rgba(107,60,255,.13) 1.2px,transparent 1.6px) 0 0/22px 22px;mask-image:linear-gradient(#000,transparent 80%)}
+a{color:var(--violet)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(247,244,255,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo-tld{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.site-nav a{color:var(--ink2)}.site-nav a:hover{color:var(--ink)}
+.nav-toggle{border:1px solid var(--line);color:var(--ink)}
+@media (max-width:820px){.site-nav{background:#f7f4ff;border-bottom:1px solid var(--line)}.site-nav a{border-bottom:1px solid var(--line)}}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--grad);background-size:160% 100%;color:#fff!important;font-weight:700;text-decoration:none;padding:.95rem 1.5rem;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:700;box-shadow:0 14px 30px -12px rgba(193,60,255,.7);transition:transform .2s,background-position .4s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);background-position:100% 0;box-shadow:0 20px 40px -12px rgba(255,61,139,.7)}
+.btn .arr{transition:transform .2s}.btn:hover .arr{transform:translateX(4px)}
+.btn-sm{padding:.55rem 1rem;font-size:.9rem}
+/* hero */
+.hero{padding:4.5rem 0 5rem;text-align:center;position:relative}
+.eyebrow{display:inline-block;font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);background:#fff;border:1px solid var(--line);padding:.4rem .95rem;border-radius:999px;margin:0 0 1.4rem;box-shadow:0 6px 18px -10px rgba(107,60,255,.5)}
+h1{font-size:clamp(2.9rem,7.2vw,6.2rem);max-width:15ch;margin:0 auto}
+h1 em{font-style:italic;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s ease-in-out infinite alternate;padding-right:.05em}
+@keyframes sh{to{background-position:100% 0}}
+.lede{font-size:1.2rem;color:var(--ink2);max-width:36rem;margin:1.4rem auto 2rem}
+/* composer */
+.try{margin:3.4rem auto 0;max-width:62rem;text-align:left;position:relative}
+.try-label{display:flex;justify-content:center;align-items:center;gap:.6rem;margin-bottom:1rem;font-weight:700;color:var(--ink2)}
+.try-label svg{width:22px;height:22px;stroke:var(--pink);fill:none;stroke-width:2;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.glow{position:absolute;inset:8% -4% -6%;background:var(--grad);filter:blur(60px);opacity:.28;border-radius:40px;z-index:-1;animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4;transform:scale(1.03)}}
+.composer{position:relative;border-radius:1.6rem;background:#fff;padding:3px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(60,20,140,.45)}
+.composer::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,#6b3cff,#ff3d8b,#ff8a3d,#ffd23d,#3dd6ff,#6b3cff);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cin{position:relative;background:#fff;border-radius:calc(1.6rem - 3px);overflow:hidden}
+.ctop{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctop label{font-weight:700;font-size:.95rem;white-space:nowrap}
+.field{flex:1;min-width:12rem;display:flex;align-items:center;gap:.5rem;background:#f5f2ff;border:2px solid var(--line);border-radius:999px;padding:.25rem .3rem .25rem 1rem;transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-color:var(--violet);box-shadow:0 0 0 4px rgba(107,60,255,.15)}
+.field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.05rem;color:var(--ink);padding:.45rem 0;outline:none}
+.field .btn{padding:.6rem 1.1rem;font-size:.95rem;white-space:nowrap}
+.badge{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a0337a;background:#ffe6f1;border-radius:99px;padding:.25rem .6rem;white-space:nowrap}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;padding:.8rem 1.2rem;border-bottom:1px solid var(--line);background:#fbfaff}
+.chips span{font-size:.8rem;color:var(--muted);align-self:center;margin-right:.2rem}
+.chip{font:inherit;font-size:.85rem;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-2px)}
+.panes{display:grid;grid-template-columns:.8fr 1.2fr;min-height:23rem}
+.notes{padding:1.2rem 1.3rem;border-right:1px solid var(--line);background:linear-gradient(180deg,#fbfaff,#fff)}
+.ph{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .9rem;display:flex;align-items:center;gap:.5rem}
+.ph i{width:8px;height:8px;border-radius:50%;background:#2fd18a;box-shadow:0 0 0 0 rgba(47,209,138,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(47,209,138,0)}100%{box-shadow:0 0 0 0 rgba(47,209,138,0)}}
+.note{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;margin-bottom:.75rem;opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .4s}
+.note.on{opacity:1;transform:none}
+.note b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--violet)}
+.note .d{width:22px;height:22px;flex:none;border-radius:7px;display:grid;place-items:center;background:var(--grad);margin-top:.1rem}
+.note .d svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3}
+.note .x{color:var(--ink2);overflow-wrap:anywhere}
+.mail{padding:1.2rem 1.4rem 1.3rem;display:flex;flex-direction:column}
+.mrow{display:flex;gap:.6rem;font-size:.9rem;padding:.35rem 0;border-bottom:1px solid #f0ecfa;color:var(--muted)}
+.mrow b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.body{flex:1;white-space:pre-wrap;font-size:1.02rem;line-height:1.6;padding:.9rem 0;color:var(--ink);min-height:12rem;overflow-wrap:anywhere}
+.body .w{animation:wi .25s ease both}
+@keyframes wi{from{opacity:0;filter:blur(3px)}}
+.cur{display:inline-block;width:2px;height:1.1em;background:var(--pink);vertical-align:-3px;margin-left:1px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding-top:.6rem;border-top:1px solid #f0ecfa}
+.ghost{font:inherit;font-weight:700;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:.6rem 1.1rem;cursor:pointer;transition:border-color .2s}
+.ghost:hover{border-color:var(--violet)}
+.actions .btn{padding:.65rem 1.2rem}
+.actions button:disabled{opacity:.45;cursor:default;transform:none}
+.status{font-size:.85rem;color:var(--muted);margin-left:auto}
+.stamp{position:absolute;right:1.6rem;top:5.4rem;font-family:var(--serif);font-weight:700;font-size:1.6rem;color:#18a86b;border:4px solid #18a86b;border-radius:.6rem;padding:.2rem .8rem;transform:rotate(-12deg) scale(2);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.stamp.on{transform:rotate(-12deg) scale(1);opacity:.9}
+.plane{position:absolute;width:44px;height:44px;left:60%;bottom:3rem;opacity:0;pointer-events:none}
+.plane.go{animation:fly 1.4s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(420px,-380px) rotate(-25deg) scale(.5)}}
+#confetti{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.disc{font-size:.8rem;color:var(--muted);text-align:center;margin:.9rem 0 0}
+/* sections */
+.section{padding:6rem 0}
+.section-head{text-align:center;max-width:40rem;margin:0 auto 3rem}
+.section-label{font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .8rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+h2{font-size:clamp(2.4rem,5vw,4rem)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:1.4rem;padding:1.8rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.step::after{counter-increment:s;content:counter(s);position:absolute;right:1rem;top:-.6rem;font-family:var(--serif);font-size:6rem;font-weight:700;color:#f1ecff;z-index:0;line-height:1}
+.step:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(107,60,255,.5)}
+.step>*{position:relative;z-index:1}
+.sicon{width:3.2rem;height:3.2rem;border-radius:1rem;background:var(--grad);display:grid;place-items:center;margin-bottom:1.2rem;box-shadow:0 10px 20px -10px rgba(193,60,255,.8)}
+.sicon svg{width:1.5rem;height:1.5rem;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font-size:1.45rem;margin-bottom:.5rem}.step p{margin:0;color:var(--ink2)}
+.price-card{max-width:34rem;margin:0 auto;background:#fff;border-radius:1.6rem;padding:2.2rem;position:relative;box-shadow:0 30px 60px -30px rgba(107,60,255,.45);border:2px solid transparent;background-image:linear-gradient(#fff,#fff),var(--grad);background-origin:border-box;background-clip:padding-box,border-box}
+.tag{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--grad);border-radius:99px;padding:.25rem .8rem;margin-bottom:1rem}
+.price-row{padding:1rem 0;border-bottom:1px dashed var(--line)}
+.amount{font-family:var(--serif);font-weight:700;font-size:3rem;line-height:1}
+.price-row:first-of-type .amount{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.amount small{font-family:var(--sans);font-size:1rem;color:var(--muted);font-weight:400}
+.hint{color:var(--muted);margin:1rem 0 1.4rem}
+details{background:#fff;border:1px solid var(--line);border-radius:1rem;transition:box-shadow .2s}
+details[open]{box-shadow:0 20px 40px -26px rgba(107,60,255,.5);border-color:#cfc3ff}
+summary{padding:1.1rem 1.3rem;font-weight:700}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--pink);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 1.3rem 1.2rem;color:var(--ink2)}
+.cta-band{padding:1rem 0 6rem}
+.cta-box{text-align:center;color:#fff;border-radius:2rem;padding:5rem 1.5rem;background:var(--grad);background-size:200% 100%;animation:sh 8s ease-in-out infinite alternate;position:relative;overflow:hidden}
+.cta-box h2{font-size:clamp(2.4rem,5.4vw,4.4rem)}
+.cta-box .lede{color:rgba(255,255,255,.92);margin:1rem auto 2rem}
+.cta-box .btn{background:#fff;color:var(--ink)!important;box-shadow:0 14px 30px -10px rgba(0,0,0,.35)}
+.site-footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);background:#fff}
+.footer-links a{color:var(--ink2)}.footer-links a:hover{color:var(--violet)}
+.footer-meta{color:var(--muted)}
+@media (min-width:1100px){
+ .hero{text-align:left;padding:3.2rem 0 5rem}
+ .hero>.wrap{display:grid;grid-template-columns:.78fr 1.22fr;gap:3rem;align-items:center;--wrap:80rem;width:min(80rem,100% - 3rem)}
+ .hero h1{font-size:clamp(3rem,5.2vw,5.2rem);margin:0}
+ .hero .lede{margin-left:0}
+ .hero .try{margin:0}
+ .hero .try-label{justify-content:flex-start}
+ .hero .ctop label{display:none}
+ .panes{min-height:22rem}
+}
+@media (max-width:860px){.panes{grid-template-columns:1fr}.notes{border-right:0;border-bottom:1px solid var(--line)}.steps{grid-template-columns:1fr}.stamp{top:auto;bottom:5rem}}
+@media (max-width:560px){.hero{padding:3rem 0 4rem}.ctop label{width:100%}.field{flex:1 1 100%;min-width:0;width:100%}.status{margin-left:0;width:100%}.price-card{padding:1.5rem}.mail,.notes{padding:1rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/" aria-label="HiredRep.ai home">
+      <img class="logo-mark" src="/assets/mark.svg" alt="">
+      <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="/dashboard.html">Sample report</a>
+      <a class="btn btn-sm" href="/signup.html">Launch your first campaign</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="why">
+    <div class="wrap">
+      <div class="hero-copy"><p class="eyebrow">Done-for-you outbound</p>
+        <h1>Outbound sales email, <em>done for you.</em></h1>
+        <p class="lede">HiredRep researches prospects, writes the emails, and sends them for your business. You approve the targets and the messaging first.</p>
+        <div class="hero-actions"><a class="btn" href="/signup.html">Launch your first campaign <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="try">
+        <div class="glow" aria-hidden="true"></div>
+        <p class="try-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Try it: type what your business does</p>
+        <div class="composer"><div class="cin">
+          <form class="ctop" id="f" autocomplete="off">
+            <label for="biz">Your business</label>
+            <div class="field"><input id="biz" name="biz" maxlength="40" placeholder="e.g. commercial roofing" aria-describedby="disc"><button class="btn" type="submit">Write it <span class="arr" aria-hidden="true">→</span></button></div>
+            <span class="badge">Example · illustrative</span>
+          </form>
+          <div class="chips" aria-label="Quick picks"><span>Or pick one:</span>
+            <button class="chip" type="button">Commercial roofing</button><button class="chip" type="button">Dental practice</button><button class="chip" type="button">IT services</button><button class="chip" type="button">Bookkeeping</button><button class="chip" type="button">Catering</button><button class="chip" type="button">Marketing agency</button>
+          </div>
+          <div class="panes">
+            <div class="notes" aria-live="polite">
+              <p class="ph"><i aria-hidden="true"></i>Rep's research notes</p>
+              <div id="notes"></div>
+            </div>
+            <div class="mail">
+              <p class="ph">Draft email</p>
+              <div class="mrow"><span>To</span><b id="to">—</b></div>
+              <div class="mrow"><span>Subject</span><b id="subj">—</b></div>
+              <div class="body" id="body" aria-live="polite"></div>
+              <div class="actions">
+                <button class="btn" type="button" id="approve" disabled>Approve</button>
+                <button class="ghost" type="button" id="again" disabled>Rewrite</button>
+                <span class="status" id="status">Nothing is contacted until you approve.</span>
+              </div>
+            </div>
+          </div>
+          <div class="stamp" id="stamp" aria-hidden="true">Approved ✓</div>
+          <svg class="plane" id="plane" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22 44 6 34 42 22 30Z" fill="#fff" stroke="#6b3cff" stroke-width="3" stroke-linejoin="round"/><path d="M22 30 44 6 18 26" fill="none" stroke="#6b3cff" stroke-width="3"/></svg>
+          <canvas id="confetti" aria-hidden="true"></canvas>
+        </div></div>
+        <p class="disc" id="disc">Example · illustrative. A templated demo that runs in your browser: fake companies (.example), nothing is sent.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head rv"><p class="section-label">How it works</p><h2>Three steps.</h2></div>
+      <div class="steps">
+        <article class="step rv"><div class="sicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3>Tell us who to reach</h3><p>A short intake about your business and ideal customer.</p></article>
+        <article class="step rv" style="transition-delay:.1s"><div class="sicon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 12.5l2.2 2.2L15.5 10"/></svg></div><h3>Approve the plan</h3><p>Review a sample of 10 target companies and the messaging.</p></article>
+        <article class="step rv" style="transition-delay:.2s"><div class="sicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></div><h3>We run the outreach</h3><p>We send, follow up, and book meetings on your calendar.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head rv"><p class="section-label">Pricing</p><h2>Simple pricing.</h2></div>
+      <article class="price-card rv">
+        <span class="tag"><span class="brand-name">HiredRep</span></span>
+        <div class="price-row"><div><strong>First month</strong></div><div class="amount">$0</div></div>
+        <div class="price-row"><div><strong>After that</strong></div><div class="amount">$100<small>/mo</small></div></div>
+        <p class="hint">Cancel anytime.</p>
+        <a class="btn" href="/signup.html">Launch your first campaign <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head rv"><p class="section-label">FAQ</p><h2>Questions.</h2></div>
+      <div class="faq-list rv">
+        <details><summary>What do I approve before you start?</summary><p>A sample of 10 target companies and the messaging. No one is contacted until you approve both.</p></details>
+        <details><summary>Can I cancel?</summary><p>Yes, anytime. <a href="https://billing.stripe.com/p/login/6oU28q4Pj2nr8fEgHD3ZK00" rel="noopener">Manage or cancel your subscription</a>.</p></details>
+        <details><summary>Who do I contact?</summary><p>For any questions, e-mail <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a>.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="cta-band">
+    <div class="wrap"><div class="cta-box rv">
+      <h2>Launch your first campaign.</h2>
+      <p class="lede">First month free. Then $100/mo. Cancel anytime.</p>
+      <div class="hero-actions"><a class="btn" href="/signup.html">Launch your first campaign <span class="arr" aria-hidden="true">→</span></a></div>
+    </div></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <a class="logo" href="/" aria-label="HiredRep.ai home"><img class="logo-mark" src="/assets/mark.svg" alt=""><span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span></a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/signup.html">Launch your first campaign</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://billing.stripe.com/p/login/6oU28q4Pj2nr8fEgHD3ZK00" rel="noopener">Manage or cancel</a>
+        <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a>
+      </nav>
+    </div>
+    <p class="footer-meta">© 2026 HiredRep LLC · Veteran-owned business · 395 Sawdust Rd PMB 6068, Spring, TX 77380 · <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a></p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add("js");
+var REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function(){
+ var t=document.querySelector(".nav-toggle"),n=document.getElementById("site-nav");
+ function setOpen(o){t.setAttribute("aria-expanded",o?"true":"false");t.setAttribute("aria-label",o?"Close menu":"Open menu");n.classList.toggle("is-open",o)}
+ t.addEventListener("click",function(){setOpen(t.getAttribute("aria-expanded")!=="true")});
+ n.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setOpen(false)})});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false)});
+ var rv=document.querySelectorAll(".rv");
+ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}else rv.forEach(function(el){el.classList.add("in")});
+})();
+(function(){
+ var P=[
+  {re:/roof|hvac|plumb|electric|contract|construct|landscap|clean|pest|paint|janitor|repair|lawn|pool/i,t:"property managers",co:"Northwind Property Group",dom:"northwindproperty.example",sig:"just added three apartment communities to its portfolio",pain:"keeping maintenance on schedule without chasing vendors"},
+  {re:/dent|clinic|chiro|medic|health|therap|vet|optom|spa|fitness|gym/i,t:"local employers",co:"Riverbend Logistics",dom:"riverbendlogistics.example",sig:"is hiring for a growing local team",pain:"making care easy to fit into a busy workweek"},
+  {re:/market|agency|design|brand|seo|video|photo|print|media/i,t:"owner-led service businesses",co:"Copperleaf Home Services",dom:"copperleafhome.example",sig:"recently opened a second location",pain:"filling the calendar with new customers"},
+  {re:/software|saas|\bit\b|tech|cyber|managed|network|cloud|web|app|computer/i,t:"growing small businesses",co:"Bluestem Manufacturing",dom:"bluestemmfg.example",sig:"is expanding into a new facility",pain:"keeping their tech secure and running as they grow"},
+  {re:/law|legal|account|cpa|book|tax|financ|insur|consult|payroll|wealth/i,t:"owner-led companies",co:"Harbor Lane Builders",dom:"harborlane.example",sig:"has been growing its crew quickly",pain:"staying ahead of paperwork and deadlines"},
+  {re:/bak|cater|food|restaurant|coffee|cafe|chef|meal|bar\b|brew/i,t:"office managers",co:"Harborview Coworking",dom:"harborviewcowork.example",sig:"hosts team events for its member companies",pain:"feeding a crowd without the hassle"}
+ ];
+ var DEF={t:"businesses that match your ideal customer",co:"Summit Ridge Partners",dom:"summitridge.example",sig:"is growing its team",pain:"getting more done with less hassle"};
+ var $=function(id){return document.getElementById(id)};
+ var form=$("f"),inp=$("biz"),notes=$("notes"),to=$("to"),subj=$("subj"),body=$("body"),ap=$("approve"),ag=$("again"),st=$("status"),stamp=$("stamp"),plane=$("plane");
+ var run=0,variant=0,cur="";
+ function clean(s){s=(s||"").replace(/[^\w &'\-\/.,]/g,"").replace(/\s+/g," ").trim().slice(0,40);return s||"local service"}
+ function pick(b){for(var i=0;i<P.length;i++)if(P[i].re.test(b))return P[i];return DEF}
+ function short(co){return co.split(" ")[0]}
+ function draft(b,p,v){var s=short(p.co),bl=b.toLowerCase();
+  var subs=["Quick idea for "+s,bl.charAt(0).toUpperCase()+bl.slice(1)+" for "+s+"?","A question for the "+s+" team"];
+  var open=["Saw that "+p.co+" "+p.sig+". Congrats.","Noticed "+p.co+" "+p.sig+". Exciting stretch.","Looks like "+p.co+" "+p.sig+". Nice work."];
+  var ask=["Would a quick call next week be worth it to see if we could help "+s+" too?","Open to a short chat to see if it's a fit for "+s+"?","Worth a 15-minute call to compare notes?"];
+  return {subj:subs[v%3],text:"Hi there,\n\n"+open[v%3]+"\n\nWe're a "+bl+" team that helps "+p.t+" with "+p.pain+". "+ask[v%3]+"\n\nThanks,\n[Your name]\n[Your company]"}}
+ function note(lbl,txt,delay,id){setTimeout(function(){if(id!==run)return;var d=document.createElement("div");d.className="note";d.innerHTML='<span class="d"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span><div><b></b><span class="x"></span></div>';d.querySelector("b").textContent=lbl;d.querySelector(".x").textContent=txt;notes.appendChild(d);requestAnimationFrame(function(){d.classList.add("on")})},REDUCE?0:delay)}
+ function go(b,keepVariant){run++;var id=run;cur=clean(b);if(!keepVariant)variant=0;var p=pick(cur),dft=draft(cur,p,variant);
+  notes.innerHTML="";body.textContent="";to.textContent="…";subj.textContent="…";ap.disabled=true;ag.disabled=true;stamp.classList.remove("on");st.textContent="Researching…";
+  note("Prospect",p.co+" ("+p.dom+")",200,id);note("Why now",p.co.split(" ")[0]+" "+p.sig,700,id);note("Fit","Matches your ideal customer: "+p.t,1200,id);note("Tone","Short, friendly, one clear ask",1700,id);
+  setTimeout(function(){if(id!==run)return;to.textContent="owner@"+p.dom;subj.textContent=dft.subj;st.textContent="Writing…";
+   var words=dft.text.split(/(\s+)/),i=0,c=document.createElement("span");c.className="cur";
+   if(REDUCE){body.textContent=dft.text;done();return}
+   body.appendChild(c);
+   (function step(){if(id!==run)return;if(i>=words.length){c.remove();done();return}var w=words[i++];var s=document.createElement("span");if(/\S/.test(w))s.className="w";s.textContent=w;body.insertBefore(s,c);setTimeout(step,/\S/.test(w)?55:0)})();
+  },REDUCE?0:2100);
+  function done(){if(id!==run)return;ap.disabled=false;ag.disabled=false;st.textContent="Ready for your approval."}}
+ form.addEventListener("submit",function(e){e.preventDefault();go(inp.value)});
+ document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){inp.value=c.textContent;go(c.textContent)})});
+ ag.addEventListener("click",function(){variant++;go(cur,true)});
+ ap.addEventListener("click",function(){ap.disabled=true;stamp.classList.add("on");st.textContent="Approved. (Demo only, nothing was sent.)";if(!REDUCE){plane.classList.remove("go");void plane.offsetWidth;plane.classList.add("go");confetti()}});
+ /* confetti */
+ var cv=$("confetti"),cx=cv.getContext("2d");
+ function confetti(){var r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);cv.width=r.width*dpr;cv.height=r.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  var cols=["#6b3cff","#ff3d8b","#ff8a3d","#ffd23d","#3dd6ff","#2fd18a"],ps=[];for(var i=0;i<140;i++)ps.push({x:r.width*.62,y:r.height*.8,vx:(Math.random()-.5)*12,vy:-Math.random()*13-4,s:4+Math.random()*6,c:cols[i%6],a:Math.random()*6,va:(Math.random()-.5)*.4});
+  var t0=performance.now();(function f(t){var k=(t-t0)/1000;cx.clearRect(0,0,r.width,r.height);ps.forEach(function(p){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=Math.max(0,1-k/2.4);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});if(k<2.4)requestAnimationFrame(f);else cx.clearRect(0,0,r.width,r.height)})(t0)}
+ /* auto demo: type a sample into the box once the composer is visible */
+ var started=false;function auto(){if(started)return;started=true;var s="Commercial roofing";if(REDUCE){inp.value=s;go(s);return}var i=0;(function t(){inp.value=s.slice(0,++i);if(i<s.length)setTimeout(t,60);else go(s)})()}
+ if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(auto,500)}},{threshold:.25}).observe(form);else auto();
+ inp.addEventListener("focus",function(){started=true});
+})();
+</script>
+</body>
+</html>
