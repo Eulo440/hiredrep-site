@@ -133,133 +133,142 @@
  }
 ]
   </script>
-  <style>
-    /* Shortened homepage layout */
-    .home-hero .hero-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-    .home-hero h1 { max-width: 18ch; margin-inline: auto; }
-    .home-hero .lede { margin-inline: auto; }
-    .home-hero .hero-actions { justify-content: center; margin-bottom: 0; }
-    .home-hero { padding-bottom: 4.5rem; }
-    .steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .price-solo { max-width: 34rem; margin-inline: auto; }
-    .price-solo .btn { margin-top: 1.1rem; }
-    .faq-list { margin-inline: auto; }
-    #faq .section-head, #pricing .section-head, #how .section-head { margin-inline: auto; text-align: center; }
-    #faq .section-head h2, #pricing .section-head h2, #how .section-head h2 { margin-inline: auto; }
-    @media (max-width: 900px) { .steps-3 { grid-template-columns: 1fr; } }
-  </style>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="logo" href="index.html" aria-label="HiredRep.ai home">
-        <img class="logo-mark" src="assets/mark.svg" alt="">
-        <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <a href="#how">How it works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a href="dashboard.html">Sample report</a>
-        <a class="btn btn-sm" href="signup.html">Launch your first campaign</a>
-      </nav>
+<body class="home">
+<div class="aurora" aria-hidden="true"><i class="a1" data-sp="-.06"></i><i class="a2" data-sp=".05"></i><i class="a3" data-sp="-.1"></i><i class="a4" data-sp=".08"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner glass">
+    <a class="logo" href="/" aria-label="HiredRep.ai home">
+      <img class="logo-mark" src="/assets/mark.svg" alt="">
+      <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="/dashboard.html">Sample report</a>
+      <a class="btn btn-sm" href="/signup.html">Launch your first campaign</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="why">
+    <div class="chip glass c1 par" data-depth="18" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>Researches prospects</div>
+    <div class="chip glass c2 par" data-depth="-14" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>Writes the emails</div>
+    <div class="chip glass c3 par" data-depth="-22" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>You approve first</div>
+    <div class="chip glass c4 par" data-depth="12" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></span>Sends them</div>
+    <div class="wrap">
+      <p class="eyebrow glass">Done-for-you outbound</p>
+      <h1 class="split">Outbound sales email, <em>done for you.</em></h1>
+      <p class="lede rv">HiredRep researches prospects, writes the emails, and sends them for your business. You approve the targets and the messaging first.</p>
+        <p class="offer"><span>First month free.</span><span>Then $100/mo.</span><span>Cancel anytime.</span></p>
+      <div class="hero-actions rv">
+        <a class="btn" href="/signup.html">Launch your first campaign <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main id="main">
-    <section class="hero home-hero" id="why">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Done-for-you outbound</p>
-          <h1>Outbound sales email, done for you.</h1>
-          <p class="lede">HiredRep researches prospects, writes the emails, and sends them for your business. You approve the targets and the messaging first.</p>
-          <div class="hero-actions">
-            <a class="btn" href="signup.html">Launch your first campaign</a>
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="section-label">How it works</p>
+        <h2>Three steps.</h2>
+      </div>
+      <div class="slider rv" id="slider">
+        <div class="tabs" role="tablist" aria-label="How it works">
+          <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="n" aria-hidden="true">01</span><h3>Tell us who to reach</h3><p>A short intake about your business and ideal customer.</p><span class="prog" aria-hidden="true"></span></button>
+          <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">02</span><h3>Approve the plan</h3><p>Review a sample of 10 target companies and the messaging.</p><span class="prog" aria-hidden="true"></span></button>
+          <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="n" aria-hidden="true">03</span><h3>We run the outreach</h3><p>We send, follow up, and book meetings on your calendar.</p><span class="prog" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-wrap glass">
+          <div class="panel on" id="p1" role="tabpanel" aria-labelledby="t1">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-h"><span>Intake</span><span class="ex">Example</span></div>
+              <div class="field"><label>Website</label><div class="in typing" data-type="acmeroofing.example"></div></div>
+              <div class="field"><label>Ideal customer</label><div class="in typing" data-type="Homeowners and property managers nearby"></div></div>
+              <div class="field"><label>Average deal size</label><div class="in typing" data-type="$8,000"></div></div>
+            </div>
+          </div>
+          <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-h"><span>Sample of 10 targets</span><span class="ex">Example</span></div>
+              <div class="co"><span class="av" style="background:#9fe3c7"></span><span class="bar" style="max-width:70%"></span><span class="ck"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+              <div class="co"><span class="av" style="background:#f7c9a3"></span><span class="bar" style="max-width:55%"></span><span class="ck"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+              <div class="co"><span class="av" style="background:#c9c3f5"></span><span class="bar" style="max-width:80%"></span><span class="ck"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+              <div class="co"><span class="av" style="background:#f3dfa6"></span><span class="bar" style="max-width:62%"></span><span class="ck"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+              <div class="co"><span class="av" style="background:#b7d8ee"></span><span class="bar" style="max-width:48%"></span><span class="ck"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span></div>
+            </div>
+          </div>
+          <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-h"><span>Outreach timeline</span><span class="ex">Example</span></div>
+              <div class="tl">
+                <div class="ev"><b>Email sent</b><span>Personalized first touch</span></div>
+                <div class="ev"><b>Follow-up</b><span>Short reply in the same thread</span></div>
+                <div class="ev"><b>Follow-up</b><span>One more gentle nudge</span></div>
+                <div class="ev"><b>Meeting booked</b><span>Added to your calendar</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section section-cream" id="how">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-label">How it works</p>
-          <h2>Three steps.</h2>
-        </div>
-        <div class="steps steps-3">
-          <article class="step">
-            <h3>Tell us who to reach</h3>
-            <p>A short intake about your business and ideal customer.</p>
-          </article>
-          <article class="step">
-            <h3>Approve the plan</h3>
-            <p>Review a sample of 10 target companies and the messaging.</p>
-          </article>
-          <article class="step">
-            <h3>We run the outreach</h3>
-            <p>We send, follow up, and book meetings on your calendar.</p>
-          </article>
-        </div>
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="section-label">Pricing</p>
+        <h2>Simple pricing.</h2>
       </div>
-    </section>
-
-    <section class="section" id="pricing">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-label">Pricing</p>
-          <h2>Simple pricing.</h2>
-        </div>
-        <article class="price-card price-solo">
+      <div class="tilt-wrap rv">
+        <article class="price-card glass" id="tilt">
+          <span class="shine" aria-hidden="true"></span>
           <span class="tag"><span class="brand-name">HiredRep</span></span>
-          <div class="price-row">
-            <div><strong>First month</strong></div>
-            <div class="amount">$0</div>
-          </div>
-          <div class="price-row">
-            <div><strong>After that</strong></div>
-            <div class="amount">$100<span style="font-size:1rem;color:var(--muted);font-family:var(--font-sans);letter-spacing:0">/mo</span></div>
-          </div>
+          <div class="price-row"><div><strong>First month</strong></div><div class="amount">$0</div></div>
+          <div class="price-row"><div><strong>After that</strong></div><div class="amount">$100<small>/mo</small></div></div>
           <p class="hint">Cancel anytime.</p>
-          <a class="btn" href="signup.html">Launch your first campaign</a>
+          <a class="btn" href="/signup.html">Launch your first campaign <span aria-hidden="true">→</span></a>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section section-cream" id="faq">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-label">FAQ</p>
-          <h2>Questions.</h2>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>What do I approve before you start?</summary>
-            <p>A sample of 10 target companies and the messaging. No one is contacted until you approve both.</p>
-          </details>
-          <details>
-            <summary>Can I cancel?</summary>
-            <p>Yes, anytime. <a href="https://billing.stripe.com/p/login/6oU28q4Pj2nr8fEgHD3ZK00" rel="noopener">Manage or cancel your subscription</a>.</p>
-          </details>
-          <details>
-            <summary>Who do I contact?</summary>
-            <p>For any questions, e-mail <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a>.</p>
-          </details>
-        </div>
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="section-label">FAQ</p>
+        <h2>Questions.</h2>
       </div>
-    </section>
+      <div class="faq-list rv">
+        <details class="glass">
+          <summary>What do I approve before you start?</summary>
+          <div class="ans"><div><p>A sample of 10 target companies and the messaging. No one is contacted until you approve both.</p></div></div>
+        </details>
+        <details class="glass">
+          <summary>Can I cancel?</summary>
+          <div class="ans"><div><p>Yes, anytime. <a href="https://billing.stripe.com/p/login/6oU28q4Pj2nr8fEgHD3ZK00" rel="noopener">Manage or cancel your subscription</a>.</p></div></div>
+        </details>
+        <details class="glass">
+          <summary>Who do I contact?</summary>
+          <div class="ans"><div><p>For any questions, e-mail <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a>.</p></div></div>
+        </details>
+      </div>
+    </div>
+  </section>
 
     <section class="section home-more" id="learn">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head rv">
           <p class="section-label">Learn more</p>
           <h2>Built for small B2B companies.</h2>
           <p>HiredRep works for agencies, MSPs, staffing firms, commercial cleaning companies, accounting firms, consultants and fractional executives. See how it works for your business, compare the alternatives, or read our guides.</p>
         </div>
-        <div class="card-grid">
+        <div class="card-grid rv">
           <a class="card-link" href="/how-it-works/"><strong>How it works</strong><span>The full walkthrough, from intake to booked first conversations.</span></a>
           <a class="card-link" href="/pricing/"><strong>Pricing</strong><span>First month free, then $100 a month. What is covered and what is not.</span></a>
           <a class="card-link" href="/industries/"><strong>Industries</strong><span>Agencies, MSPs, staffing, cleaning, accounting, consultants.</span></a>
@@ -269,18 +278,21 @@
       </div>
     </section>
 
-    <section class="cta-band">
-      <div class="wrap">
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta-box rv">
+        <span class="ga" style="width:26rem;height:26rem;left:-6rem;top:-10rem;background:#3d8a6d" aria-hidden="true"></span>
+        <span class="ga" style="width:22rem;height:22rem;right:-5rem;bottom:-10rem;background:#b07d3f" aria-hidden="true"></span>
+        <span class="ga" style="width:16rem;height:16rem;left:40%;top:60%;background:#6c63c9;opacity:.35" aria-hidden="true"></span>
         <h2>Launch your first campaign.</h2>
         <p class="lede">First month free. Then $100/mo. Cancel anytime.</p>
-        <div class="hero-actions">
-          <a class="btn" href="signup.html">Launch your first campaign</a>
-        </div>
+        <div class="hero-actions"><a class="btn btn-light" href="/signup.html">Launch your first campaign <span aria-hidden="true">→</span></a></div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-  <footer class="site-footer">
+<footer class="site-footer">
     <div class="wrap">
       <div class="footer-inner">
         <a class="logo" href="index.html" aria-label="HiredRep.ai home">
@@ -304,6 +316,57 @@
       <p class="footer-meta">© 2026 HiredRep LLC · Veteran-owned business · 395 Sawdust Rd PMB 6068, Spring, TX 77380 · <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a></p>
     </div>
   </footer>
-  <script src="js/main.js?v=4"></script>
+<div class="mbar"><div class="mbar-t"><b>First month free</b>then $100/mo</div><a class="btn" href="/signup.html">Launch your first campaign</a></div>
+<script>
+document.documentElement.classList.add("js");
+(function(){
+ var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var fine=matchMedia("(pointer: fine)").matches;
+ /* nav */
+ var t=document.querySelector(".nav-toggle"),n=document.getElementById("site-nav");
+ function setOpen(o){t.setAttribute("aria-expanded",o?"true":"false");t.setAttribute("aria-label",o?"Close menu":"Open menu");n.classList.toggle("is-open",o)}
+ t.addEventListener("click",function(){setOpen(t.getAttribute("aria-expanded")!=="true")});
+ n.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setOpen(false)})});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false)});
+ /* headline word split (keeps text for screen readers) */
+ var h=document.querySelector(".split");
+ if(h&&!reduce){var i=0;h.setAttribute("aria-label",h.textContent);
+  (function walk(node,wrapIn){Array.prototype.slice.call(node.childNodes).forEach(function(c){
+   if(c.nodeType===3){var frag=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));return}var s=document.createElement("span");s.className="w";s.setAttribute("aria-hidden","true");s.style.animationDelay=(.08*i++)+"s";s.textContent=p;frag.appendChild(s)});node.replaceChild(frag,c)}
+   else walk(c)})})(h);
+  h.classList.add("is-split");
+ }
+ /* reveal */
+ var rv=document.querySelectorAll(".rv");
+ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}else rv.forEach(function(el){el.classList.add("in")});
+ /* parallax: aurora on scroll, chips on pointer */
+ if(!reduce){
+  var blobs=document.querySelectorAll(".aurora i"),chips=document.querySelectorAll(".par"),tick=false,px=0,py=0;
+  function frame(){tick=false;var y=scrollY;blobs.forEach(function(b){b.style.translate="0 "+(y*parseFloat(b.dataset.sp)).toFixed(1)+"px"});
+   chips.forEach(function(c){var d=parseFloat(c.dataset.depth);c.style.transform="translate("+(px*d).toFixed(1)+"px,"+(py*d+y*d*-.02).toFixed(1)+"px)"})}
+  addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+  if(fine)addEventListener("pointermove",function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+ }
+ /* step slider */
+ var tabs=[].slice.call(document.querySelectorAll(".tab")),panels=[].slice.call(document.querySelectorAll(".panel")),slider=document.getElementById("slider"),cur=0,timer=null,DUR=6000,seen=false;
+ function typeIn(p){p.querySelectorAll("[data-type]").forEach(function(el,k){var s=el.dataset.type;if(reduce){el.textContent=s;return}el.textContent="";var j=0;setTimeout(function step(){el.textContent=s.slice(0,++j);if(j<s.length)setTimeout(step,35)},k*650)})}
+ function show(k,focus){cur=(k+tabs.length)%tabs.length;tabs.forEach(function(tb,j){var on=j===cur;tb.setAttribute("aria-selected",on?"true":"false");tb.tabIndex=on?0:-1;var pr=tb.querySelector(".prog");pr.style.animation="none";void pr.offsetWidth;pr.style.animation=""});
+  panels.forEach(function(p,j){p.classList.toggle("on",j===cur)});if(focus)tabs[cur].focus();if(cur===0)typeIn(panels[0]);restart()}
+ function restart(){clearTimeout(timer);if(reduce||!seen)return;timer=setTimeout(function(){show(cur+1)},DUR)}
+ tabs.forEach(function(tb,j){tb.addEventListener("click",function(){show(j)});tb.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();show(cur+1,true)}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();show(cur-1,true)}})});
+ slider.addEventListener("mouseenter",function(){slider.classList.add("paused");clearTimeout(timer)});
+ slider.addEventListener("mouseleave",function(){slider.classList.remove("paused");restart()});
+ slider.style.setProperty("--dur",DUR/1000+"s");
+ if("IntersectionObserver" in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&!seen){seen=true;show(0)}},{threshold:.3}).observe(slider);else{seen=true;show(0)}
+ typeIn(panels[0]);
+ /* tilt */
+ var card=document.getElementById("tilt");
+ if(card&&fine&&!reduce){card.addEventListener("pointermove",function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform="rotateX("+((.5-y)*10).toFixed(2)+"deg) rotateY("+((x-.5)*12).toFixed(2)+"deg)";card.style.setProperty("--mx",x*100+"%");card.style.setProperty("--my",y*100+"%")});
+  card.addEventListener("pointerleave",function(){card.style.transform=""})}
+ /* smooth faq */
+ document.querySelectorAll("details").forEach(function(d){var s=d.querySelector("summary");s.addEventListener("click",function(e){if(reduce)return;e.preventDefault();
+  if(d.open){d.classList.add("closing");setTimeout(function(){d.open=false;d.classList.remove("closing")},340)}else{d.open=true;d.classList.add("closing");requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove("closing")})})}})});
+})();
+</script>
 </body>
 </html>
