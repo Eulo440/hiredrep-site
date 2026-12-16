@@ -172,6 +172,130 @@ details a{color:var(--ink)}
  .js .rv:not(.step){opacity:1;transform:none}.js .step.rv{opacity:1;transform:rotate(var(--r))}
  .squig path{stroke-dashoffset:0}
 }
+
+/* ===== density pass: mobile-first, bento on desktop ===== */
+.offer{display:flex;flex-wrap:wrap;gap:.4rem .45rem;margin:0 0 1.15rem;padding:0;font-weight:700;font-size:.86rem;line-height:1.1}
+.offer span{background:#fff;color:#16151a;border:2px solid #16151a;border-radius:999px;padding:.4rem .75rem;white-space:nowrap}
+.mbar{display:none}
+.logo{min-height:44px}
+@media (max-width:959px){
+ body{padding-bottom:4.9rem;font-size:1rem}
+ .nav-toggle{height:44px!important;min-width:44px}
+ .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:.7rem;padding:.55rem .85rem calc(.55rem + env(safe-area-inset-bottom,0px));background:#fff4e2;border-top:3px solid #16151a;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+ .mbar-t{flex:1;min-width:0;line-height:1.2;font-size:.74rem;color:#16151a}
+ .mbar-t b{display:block;font-size:.9rem}
+ .mbar .btn{flex:none;min-height:46px;padding:.6rem 1rem;font-size:.88rem;justify-content:center;box-shadow:none;white-space:nowrap}
+ .section{padding:1.7rem 0}
+ .section-head{margin:0 auto 1rem;max-width:none}
+ .section-label{margin-bottom:.35rem}
+ h2{font-size:1.9rem}
+ .hero .eyebrow{margin-bottom:.7rem;font-size:.7rem;padding:.3rem .7rem}
+ .lede{font-size:1rem;margin:.7rem 0 .9rem}
+ .hero-actions .btn{width:100%;justify-content:center;min-height:48px}
+ .steps,.pipeline{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:1.25rem;margin:0 -1.25rem;padding:.4rem 1.25rem .9rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .steps::-webkit-scrollbar,.pipeline::-webkit-scrollbar{display:none}
+ .steps>.step,.pipeline>.step{flex:0 0 76%;scroll-snap-align:start;margin:0!important;padding:1.1rem 1.1rem 1.2rem}
+ .js .step.rv{opacity:1!important;transform:none!important}
+ .price-card{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem;max-width:none;padding:1.1rem}
+ .price-card>.tag{grid-column:1/-1;justify-self:start;margin-bottom:.4rem}
+ .price-card .price-row{display:block;padding:.5rem 0;border-bottom:0}
+ .price-card .amount{font-size:2.1rem}
+ .price-card .hint{grid-column:1/-1;margin:.3rem 0 .8rem}
+ .price-card>.btn{grid-column:1/-1;justify-content:center;min-height:46px}
+ details summary{padding:.7rem 1rem;min-height:44px;font-size:1rem}
+ details p{padding:0 1rem .9rem}
+ .faq-list{gap:.5rem}
+ .cta-band{padding:.3rem 0 1.8rem}
+ .cta-box{padding:1.8rem 1.1rem}
+ .cta-box h2{font-size:1.75rem}
+ .cta-box .lede{margin:.5rem auto 1rem}
+ .site-footer{padding:1.4rem 0 1.2rem}
+ .footer-inner{gap:.6rem}
+ .footer-links{gap:0 1rem}
+ .footer-links a{display:inline-flex;align-items:center;min-height:44px}
+ .footer-meta{margin-top:.6rem;font-size:.78rem}
+}
+@media (min-width:960px){
+ main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.1rem 1.3rem;width:min(var(--wrap),100% - 3rem);margin:0 auto;padding-bottom:1.4rem;align-items:stretch}
+ main>section>.wrap,main>.hero>.wrap{width:auto;margin:0}
+ main>section{min-width:0}
+ main>.hero{grid-column:1/-1}
+ main>#how{grid-column:1/9}
+ main>#pricing{grid-column:9/13}
+ main>#faq{grid-column:1/8}
+ main>.cta-band{grid-column:8/13;padding:0}
+ main>.section{padding:.4rem 0 0}
+ .section-head{text-align:left;margin:0 0 .9rem;max-width:none}
+ h2{font-size:clamp(1.7rem,2.3vw,2.3rem)}
+ .steps,.pipeline{gap:.9rem}
+ .faq-list{max-width:none;margin:0;gap:.5rem}
+ .price-card{max-width:none;margin:0;padding:1.5rem}
+ .cta-box{height:100%;padding:2rem 1.5rem;display:flex;flex-direction:column;justify-content:center;align-items:center}
+ .cta-box h2{font-size:clamp(1.8rem,2.6vw,2.5rem)}
+ .cta-box .lede{margin:.6rem auto 1.2rem}
+ .site-footer{padding:1.6rem 0 1.8rem}
+ summary{padding:.9rem 1.2rem}
+}
+@media (min-width:1500px){:root{--wrap:88rem}}
+
+@media (max-width:959px){
+ .hero{padding:1.1rem 0 1.3rem}.hero-grid{gap:.6rem}
+ h1{font-size:2.6rem;line-height:.96}
+ .eyebrow{transform:rotate(-2deg);box-shadow:2px 2px 0 var(--ink);font-size:.8rem;margin-bottom:.9rem}
+ .stage{max-width:10.5rem;margin:0 auto}
+ .plane,.spark{display:none}
+ .bubble{font-size:.78rem;padding:.3rem .6rem;top:-.2rem;right:-1.4rem}
+ .marquee{padding:.45rem 0;margin:0 -1rem}.mq-track span{font-size:1.1rem}
+ .steps{padding-top:1.7rem}
+ .step{box-shadow:4px 4px 0 var(--ink);border-radius:20px}
+ .icon{width:3.2rem;height:3.2rem;border-radius:14px;margin-bottom:.8rem}.icon svg{width:1.9rem;height:1.9rem}
+ .step h3{font-size:1.35rem;margin-bottom:.3rem}.step p{font-size:.98rem}
+ .num{width:2.5rem;height:2.5rem;top:-1.2rem;font-size:1.2rem}
+ .price-card{border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:1.2rem}
+ .burst{right:-.4rem;top:-1.8rem;width:4.6rem;height:4.6rem}.burst span{font-size:1.4rem}
+ details{box-shadow:3px 3px 0 var(--ink);border-radius:16px}
+ .cta-band{padding:1.8rem 0 2rem}.peek,.ring{display:none}
+ .cta-band h2{font-size:2rem}
+ .cta-band .lede{margin:.6rem auto 1.1rem}
+}
+@media (min-width:960px){
+ .hero{padding:2rem 0 2.2rem}
+ h1{font-size:clamp(2.8rem,5.2vw,5rem)}
+ .hero-grid{grid-template-columns:1.25fr .75fr}
+ .stage{max-width:19rem}
+ main>.marquee{grid-column:1/-1;margin:0 -1rem;padding:.55rem 0}
+ main>.pricing{border:var(--b);border-radius:28px;padding:1.4rem}
+ .burst{right:-.6rem;top:-1.2rem;width:5.6rem;height:5.6rem}.burst span{font-size:1.7rem}
+ main>.cta-band{border:var(--b);border-radius:28px;padding:2rem 1.4rem;grid-column:8/13}
+ .cta-band h2{font-size:clamp(2rem,3vw,2.8rem)}
+ .peek,.ring{display:none}
+ .step{padding:1.4rem 1.2rem 1.5rem}.step:nth-child(2){margin-top:0}.step h3{font-size:1.45rem}
+ .steps{gap:1.2rem}
+ .step{box-shadow:6px 6px 0 var(--ink)}
+ .price-card{box-shadow:6px 6px 0 var(--ink)}
+}
+
+/* ===== density pass 2 ===== */
+@media (max-width:959px){
+ .offer{flex-wrap:nowrap;gap:.3rem;font-size:.74rem;margin-bottom:.9rem}
+ .offer span{padding:.34rem .55rem}
+ .section{padding:1.2rem 0}
+ .section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 .8rem;margin:0 0 .7rem;text-align:left}
+ .section-head h2{order:1;font-size:1.7rem}.section-head .section-label{order:2;margin:0;font-size:.7rem}
+ .section-head .squig{display:none}
+ .steps>.step,.pipeline>.step{padding:.9rem 1rem 1rem}
+ #pricing .price-card>.btn{display:none}
+ #pricing .price-card .hint{margin-bottom:.1rem}
+ .cta-band{padding:.2rem 0 1.2rem}
+ .cta-box{padding:1.3rem 1rem}
+ .cta-box h2{font-size:1.55rem}
+ .site-footer .logo{display:none}
+ .site-footer{padding:.6rem 0 .8rem}
+ .footer-meta{margin-top:.2rem}
+}
+@media (max-width:959px){.marquee{display:none}.hero .eyebrow{margin-bottom:.6rem}.stage{max-width:8.5rem}}
+
+@media (max-width:959px){.footer-links a{min-width:44px;min-height:46px!important;justify-content:center}.footer-meta a{display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem}details p a{display:inline-flex;align-items:center;min-height:44px}.skip-link{min-height:44px;display:inline-flex;align-items:center}}
 </style>
 </head>
 <body>
@@ -200,6 +324,7 @@ details a{color:var(--ink)}
         <p class="eyebrow">Done-for-you outbound</p>
         <h1>Outbound sales email, <span class="hl">done for you.</span></h1>
         <p class="lede">HiredRep researches prospects, writes the emails, and sends them for your business. You approve the targets and the messaging first.</p>
+        <p class="offer"><span>First month free.</span><span>Then $100/mo.</span><span>Cancel anytime.</span></p>
         <div class="hero-actions">
           <a class="btn" href="/signup.html">Launch your first campaign <span class="arr" aria-hidden="true">→</span></a>
         </div>
@@ -362,6 +487,7 @@ details a{color:var(--ink)}
     <p class="footer-meta">© 2026 HiredRep LLC · Veteran-owned business · 395 Sawdust Rd PMB 6068, Spring, TX 77380 · <a href="mailto:john@hiredrep.ai">john@hiredrep.ai</a></p>
   </div>
 </footer>
+<div class="mbar"><div class="mbar-t"><b>First month free</b>then $100/mo</div><a class="btn" href="/signup.html">Launch your first campaign</a></div>
 <script>
 document.documentElement.classList.add("js");
 (function(){
