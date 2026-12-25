@@ -780,3 +780,32 @@ table.prospects .mono { color: var(--ink-2); }
   .touch-grid { grid-template-columns: 1fr; }
 }
 
+
+
+/* P0 trust fixes: secondary CTA, readable B2B sample rows, stronger sample label */
+.btn-ghost{background:transparent;color:var(--ink,#10261f)!important;border:1.5px solid rgba(27,61,52,.35);box-shadow:none}
+.btn-ghost::after{display:none}
+.btn-ghost:hover{box-shadow:none;border-color:rgba(27,61,52,.7)}
+.hero-alt{margin-top:.9rem;font-size:.95rem;opacity:.85}
+.cta-box .btn-ghost{color:#f3eee4!important;border-color:rgba(243,238,228,.55)}
+.cta-box .btn-ghost:hover{border-color:#f3eee4}
+.cta-box .hero-actions{justify-content:center}
+.co-row{display:flex;flex-direction:column;gap:.15rem;padding:.55rem 0;border-bottom:1px solid rgba(27,61,52,.08);font-size:.9rem}
+.co-row span{opacity:.75;font-size:.82rem}
+.co-more{border-bottom:0}
+.mock-note{margin:.7rem 0 0;font-size:.78rem;font-weight:650;letter-spacing:.02em;color:var(--muted)}
+.sample-example{max-width:40rem;margin-top:1.6rem}
+.demo-banner{font-size:.95rem;padding:.5rem .9rem}
+/* #sample must span the homepage 12-column grid on desktop, or it collapses into one column */
+body.home main>#sample{grid-column:1/-1}
+@media (min-width:960px){
+ body.home #sample>.wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:1rem 2.5rem;align-items:center}
+ body.home #sample .section-head{grid-column:1;margin:0}
+ body.home #sample .hero-actions{grid-column:1}
+ body.home #sample .sample-example{grid-column:2;grid-row:1/3;margin-top:0;max-width:none}
+}
+/* Readable B2B sample rows are taller than the old grey bars; let the step panel grow to fit them */
+.panel-wrap:has(.co-row){min-height:0}
+.panel-wrap:has(.co-row) .panel{position:relative;inset:auto}
+.panel-wrap:has(.co-row) .panel:not(.on){position:absolute;inset:1.6rem}
+@media (max-width:520px){.panel-wrap:has(.co-row) .panel:not(.on){inset:1rem}}
