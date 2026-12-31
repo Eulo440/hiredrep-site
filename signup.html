@@ -4,11 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CBBD7RN64V"></script>
+  <script src="js/ga4-funnel-events.js?v=1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-CBBD7RN64V', { page_location: location.origin + location.pathname });
+    if (window.HiredRepGA) {
+      window.HiredRepGA.configSanitizedPageView('G-CBBD7RN64V');
+    } else {
+      gtag('config', 'G-CBBD7RN64V', { page_location: location.origin + location.pathname });
+    }
   </script>
   <title>Start your free month — HiredRep</title>
   <meta name="description" content="Start a free month of HiredRep outbound. Card required, $0 today, then $100 a month after 30 days.">
@@ -39,17 +44,17 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="logo" href="index.html" aria-label="HiredRep.ai home">
-        <img class="logo-mark" src="assets/mark.svg" alt="">
+      <a class="logo" href="/" aria-label="HiredRep.ai home">
+        <img class="logo-mark" src="assets/mark.svg" alt="" width="28" height="28">
         <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span>
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <a href="index.html#how">How it works</a>
-        <a href="index.html#pricing">Pricing</a>
-        <a href="index.html#faq">FAQ</a>
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">FAQ</a>
         <a href="dashboard.html">Sample report</a>
         <a class="btn btn-sm" href="signup.html" aria-current="page">Launch your first campaign</a>
       </nav>
@@ -70,6 +75,7 @@
         <div id="step-1" class="intake-step">
           <form id="start-form">
             <fieldset>
+              <p class="eyebrow" style="margin-bottom:0.35rem">Step 1 of 2 · Fit check</p>
               <legend>Your company</legend>
               <div class="field">
                 <label for="website">Website <span class="req" aria-hidden="true">*</span></label>
@@ -80,24 +86,25 @@
                 <input id="status_email" name="status_email" type="email" autocomplete="email" required aria-describedby="start-error">
               </div>
               <div class="field">
-                <label for="target_customer">Who is your target customer?</label>
+                <label for="target_customer">Who is your target customer? <span class="help">(optional)</span></label>
                 <input id="target_customer" type="text" maxlength="300" placeholder="e.g. Operations leaders at 50–500 person manufacturers">
               </div>
               <div class="field">
-                <label for="sell_geography">What geography do you sell into?</label>
+                <label for="sell_geography">What geography do you sell into? <span class="help">(optional)</span></label>
                 <input id="sell_geography" type="text" maxlength="300" placeholder="e.g. Texas and Oklahoma">
               </div>
               <div class="field">
-                <label for="differentiator">What's your differentiator?</label>
+                <label for="differentiator">What's your differentiator? <span class="help">(optional)</span></label>
                 <input id="differentiator" type="text" maxlength="600" placeholder="e.g. Same-week installs, 20-year warranty">
               </div>
               <div class="field">
-                <label for="avg_deal_size">Average deal size?</label>
+                <label for="avg_deal_size">Average deal size? <span class="help">(optional)</span></label>
                 <input id="avg_deal_size" type="text" maxlength="100" placeholder="e.g. $15,000">
               </div>
               <div class="form-actions">
-                <button class="btn" type="submit" id="next-btn">Next</button>
+                <button class="btn" type="submit" id="next-btn">Check fit &amp; continue</button>
               </div>
+              <p class="fine-print">We review public pages on your website (10–20 seconds) to confirm US B2B fit before checkout. No card required yet.</p>
               <p id="start-error" class="login-error" hidden aria-live="assertive"></p>
             </fieldset>
           </form>
@@ -114,20 +121,29 @@
         <div id="step-qualified" class="intake-step intake-hidden">
           <form id="qualify-form">
             <fieldset>
+              <p class="eyebrow" id="qualified-eyebrow" style="margin-bottom:0.35rem">Step 1 complete · Start your 30-day free trial</p>
               <legend>You're a fit</legend>
               <p id="fit-banner" class="fit-line" role="status" tabindex="-1">You're a fit. Start your free month.</p>
+              <div class="aside-card" id="qualified-points" style="margin:0.75rem 0 1.25rem;padding:1rem 1.25rem">
+                <ul style="margin:0;padding-left:1.15rem">
+                  <li><strong>You pay $0 today</strong> — 30-day free trial via Stripe, then $100/mo, cancel anytime before day 31.</li>
+                  <li><strong>Nothing is sent without your approval</strong> — you review and approve your target companies and outreach copy before any email goes out.</li>
+                  <li><strong>US B2B email only</strong> — plain-text outreach, reply handling, and meetings booked directly on your calendar.</li>
+                </ul>
+              </div>
               <div class="field">
                 <label for="q_company_name">Company name <span class="req" aria-hidden="true">*</span></label>
                 <input id="q_company_name" type="text" autocomplete="organization" required>
               </div>
               <label class="check">
                 <input type="checkbox" name="agree_service" id="agree_service" value="yes" required>
-                <span id="agree-copy">I understand that HiredRep is an AI-run outbound service, that I will take the meetings it books, and that starting the free month on Stripe requires a card ($0 today, then $100 a month after 30 days unless I cancel before then). I can cancel anytime; no refunds on months already started. HiredRep only emails business contacts in the United States.</span>
+                <span id="agree-copy">I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and understand that HiredRep is an AI-run outbound service, that I will take the meetings it books, and that starting the free month on Stripe requires a card ($0 today, then $100 a month after 30 days unless I cancel before then). I can cancel anytime; no refunds on months already started. HiredRep only emails business contacts in the United States.</span>
               </label>
               <div class="form-actions">
                 <button class="btn" type="submit" id="checkout-btn">Start your free month</button>
               </div>
               <p class="fine-print" id="pay-note">Card required. You pay $0 today. Your first $100 charge is on day 31, and you can cancel anytime before then from your account.</p>
+              <p class="fine-print" style="margin-top:0.75rem">Prefer to see target companies before entering a card? <a href="/#sample">Request a free 10-company sample</a>.</p>
               <p id="checkout-error" class="login-error" hidden aria-live="assertive"></p>
               <p class="fine-print" id="already-paid" hidden>Already finished checkout? <a id="already-paid-link" href="signup.html">Continue to setup</a></p>
             </fieldset>
@@ -144,6 +160,7 @@
             <input type="hidden" name="resume_token" id="resume_token" value="">
 
             <fieldset>
+              <p class="eyebrow" style="margin-bottom:0.35rem">Step 2 of 2 · Final campaign setup</p>
               <legend>Your company</legend>
               <div class="field">
                 <label for="company_name">Company name <span class="req" aria-hidden="true">*</span></label>
@@ -190,7 +207,7 @@
               </div>
               <div class="field">
                 <label for="calendar_link">Calendar booking link <span class="req" aria-hidden="true">*</span></label>
-                <span class="help" id="calendar_link_help">Calendly, TidyCal, or a Google Calendar booking page.</span>
+                <span class="help" id="calendar_link_help">Calendly, TidyCal, or a Google Calendar booking page. Don't have one ready yet? Enter your website for now and reply to our kickoff email once your booking link is live.</span>
                 <input id="calendar_link" name="calendar_link" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://calendly.com/you" required aria-describedby="calendar_link_help">
               </div>
               <div class="field">
@@ -203,7 +220,7 @@
                     </label>
                     <label class="choice">
                       <input type="radio" name="sending_preference" value="gethiredrep_mailbox">
-                      <span id="send-label-b">yourcompany@gethiredrep.com — we set it up for you, same day</span>
+                      <span id="send-label-b">yourcompany@gethiredrep.com — we provision and warm it up for you (14-day deliverability warm-up, no IT setup required)</span>
                     </label>
                   </div>
                 </fieldset>
@@ -230,12 +247,12 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-inner">
-        <a class="logo" href="index.html" aria-label="HiredRep.ai home">
-          <img class="logo-mark" src="assets/mark.svg" alt="">
+        <a class="logo" href="/" aria-label="HiredRep.ai home">
+          <img class="logo-mark" src="assets/mark.svg" alt="" width="28" height="28">
           <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
         </a>
         <nav class="footer-links" aria-label="Footer">
-          <a href="index.html">Home</a>
+          <a href="/">Home</a>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
           <a href="https://billing.stripe.com/p/login/6oU28q4Pj2nr8fEgHD3ZK00" rel="noopener">Manage or cancel</a>
@@ -246,6 +263,6 @@
     </div>
   </footer>
   <script src="js/main.js?v=4"></script>
-  <script src="js/intake.js?v=17"></script>
+  <script src="js/intake.js?v=18"></script>
 </body>
 </html>

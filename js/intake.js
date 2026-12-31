@@ -2,8 +2,8 @@
   var STRIPE_LINK = "https://buy.stripe.com/6oU28q4Pj2nr8fEgHD3ZK00";
   var STRIPE_NO_TRIAL_LINK = "https://buy.stripe.com/3cIaEW1D73rv8fE4YV3ZK01";
   var DEFAULT_API = "http://127.0.0.1:8787/analyze";
-  var AGREE_TRIAL = "I understand that HiredRep is an AI-run outbound service, that I will take the meetings it books, and that starting the free month on Stripe requires a card ($0 today, then $100 a month after 30 days unless I cancel before then). I can cancel anytime; no refunds on months already started. HiredRep only emails business contacts in the United States.";
-  var AGREE_NO_TRIAL = "I understand that HiredRep is an AI-run outbound service, that I will take the meetings it books, and that starting at $100 a month on Stripe requires a card (charged $100 today, then $100 a month). I can cancel anytime; no refunds on months already started. HiredRep only emails business contacts in the United States.";
+  var AGREE_TRIAL_HTML = 'I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and understand that HiredRep is an AI-run outbound service, that I will take the meetings it books, and that starting the free month on Stripe requires a card ($0 today, then $100 a month after 30 days unless I cancel before then). I can cancel anytime; no refunds on months already started. HiredRep only emails business contacts in the United States.';
+  var AGREE_NO_TRIAL_HTML = 'I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and understand that HiredRep is an AI-run outbound service, that I will take the meetings it books, and that starting at $100 a month on Stripe requires a card (charged $100 today, then $100 a month). I can cancel anytime; no refunds on months already started. HiredRep only emails business contacts in the United States.';
 
   function apiUrl(path) {
     path = path || "/analyze";
@@ -232,7 +232,7 @@
     var sendA = document.getElementById("send-label-a");
     var sendB = document.getElementById("send-label-b");
     if (sendA) sendA.textContent = "hiredrep@" + host + " — a mailbox on your own domain (recommended)";
-    if (sendB) sendB.textContent = slugFromHost(host) + "@gethiredrep.com — we set it up for you, same day";
+    if (sendB) sendB.textContent = slugFromHost(host) + "@gethiredrep.com — we provision and warm it up for you (14-day deliverability warm-up, no IT setup required)";
     setVal("fit_decision", (draft.fit && draft.fit.decision) || "review");
     setVal("fit_reasons", ((draft.fit && draft.fit.reasons) || []).join(" | "));
     setVal("pages_read", ((payload && payload.pages_read) || []).join("\n"));
@@ -240,9 +240,9 @@
     markSuggested((draft.inferred || []).filter(function (id) { return id !== "ideal_geo"; }));
   }
 
-  function setAgreeCopy(text) {
+  function setAgreeCopy(html) {
     var el = document.getElementById("agree-copy");
-    if (el) el.textContent = text;
+    if (el) el.innerHTML = html;
   }
 
   // Only "accept" and "returning" reach the qualified screen. Decline and
@@ -251,17 +251,24 @@
     var banner = document.getElementById("fit-banner");
     var btn = document.getElementById("checkout-btn");
     var payNote = document.getElementById("pay-note");
+    var eyebrow = document.getElementById("qualified-eyebrow");
+    var points = document.getElementById("qualified-points");
     if (decision === "returning") {
       if (banner) banner.textContent = "You're a fit. This company has already used its free month, so HiredRep starts at $100 a month with no trial.";
       if (btn) btn.textContent = "Start at $100 a month";
       if (payNote) payNote.textContent = "Card required. You will be charged $100 today, then $100 a month. You can cancel anytime from your account.";
-      setAgreeCopy(AGREE_NO_TRIAL);
+      if (eyebrow) eyebrow.textContent = "Step 1 complete · Start at $100 a month";
+      if (points) {
+        points.innerHTML = "<ul style=\"margin:0;padding-left:1.15rem\"><li><strong>You pay $100 today</strong> — this company has already used its free month, then $100/mo, cancel anytime.</li><li><strong>Nothing is sent without your approval</strong> — you review and approve your target companies and outreach copy before any email goes out.</li><li><strong>US B2B email only</strong> — plain-text outreach, reply handling, and meetings booked directly on your calendar.</li></ul>";
+      }
+      setAgreeCopy(AGREE_NO_TRIAL_HTML);
       return;
     }
     if (banner) banner.textContent = "You're a fit. Start your free month.";
     if (btn) btn.textContent = "Start your free month";
     if (payNote) payNote.textContent = "Card required. You pay $0 today. Your first $100 charge is on day 31, and you can cancel anytime before then from your account.";
-    setAgreeCopy(AGREE_TRIAL);
+    if (eyebrow) eyebrow.textContent = "Step 1 complete · Start your 30-day free trial";
+    setAgreeCopy(AGREE_TRIAL_HTML);
   }
 
   function isQualified(decision) {
@@ -493,6 +500,7 @@
         var paidParam = params.get("paid") === "1";
         if (stage === "paid" || out.data.paid || (stage === "checkout" && paidParam)) {
           // Paid (webhook), or back from Stripe's success page: detailed questionnaire.
+          if (window.HiredRepGA) window.HiredRepGA.trackCheckoutReturn("paid", dec !== "returning");
           enterQuestionnaire();
         } else if (isQualified(dec) || stage === "checkout") {
           // Qualified but payment not confirmed: offer checkout again, plus a
@@ -558,6 +566,7 @@
       var reasons = (out.data.draft && out.data.draft.fit && out.data.draft.fit.reasons) || [];
       var trial = out.data.draft && out.data.draft.fit ? out.data.draft.fit.trial : undefined;
       setVal("fit_decision", decision);
+      if (window.HiredRepGA) window.HiredRepGA.trackAnalyzeResult(decision, decision !== "returning" && trial !== false);
       if (isQualified(decision)) {
         applyDecision(decision, reasons, trial);
         showQualified();
@@ -694,6 +703,10 @@
       submittedOk = true;
       if (autosaveTimer) clearTimeout(autosaveTimer);
       try { localStorage.removeItem("hr_resume_token"); } catch (e) { /* ignore */ }
+      if (window.HiredRepGA) {
+        var checkedPref = intakeForm.querySelector('input[name="sending_preference"]:checked');
+        window.HiredRepGA.trackSetupComplete(checkedPref ? checkedPref.value : "client_domain_mailbox");
+      }
       document.getElementById("result-title").textContent = "You're all set.";
       document.getElementById("result-body").textContent =
         "We'll email you from john@hiredrep.ai within one business day with a sample of 10 target companies and your first emails to approve. Nothing goes out until you approve them.";
@@ -739,7 +752,12 @@
         }
         var link = decision === "returning" || saved.already ? STRIPE_NO_TRIAL_LINK : STRIPE_LINK;
         try { localStorage.setItem("hr_resume_token", resumeToken || ""); } catch (e) { /* ignore */ }
-        window.location.href = checkoutUrl(link, resumeToken, currentEmail());
+        var targetUrl = checkoutUrl(link, resumeToken, currentEmail());
+        if (window.HiredRepGA) {
+          window.HiredRepGA.trackBeginCheckout(decision !== "returning" && !saved.already, function () { window.location.href = targetUrl; });
+        } else {
+          window.location.href = targetUrl;
+        }
       });
     });
   }
