@@ -434,7 +434,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--focus);outline-o
 }
 /* homepage learn-more block */
 body.home main>.home-more{grid-column:1/-1}
-body.home .home-more .card-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+body.home .home-more .card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 body.home .home-more .section-head p:not(.section-label){color:var(--ink2);max-width:48rem;margin:.5rem 0 0}
 @media (max-width:959px){body.home .home-more .card-grid{grid-template-columns:1fr 1fr}body.home main>.home-more{padding:1rem 0}}
 
