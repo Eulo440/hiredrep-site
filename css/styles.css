@@ -280,7 +280,7 @@ details p{margin:0;padding:0 1.4rem 1.3rem;color:var(--ink2)}
 
 /* ===== density pass 2 ===== */
 @media (max-width:959px){
- .offer{flex-wrap:nowrap;gap:.3rem;font-size:.74rem;margin-bottom:.9rem}
+ .offer{flex-wrap:wrap;justify-content:center;gap:.3rem;font-size:.74rem;margin-bottom:.9rem}
  .offer span{padding:.34rem .55rem}
  .section{padding:1.2rem 0}
  .section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 .8rem;margin:0 0 .7rem;text-align:left}
@@ -325,7 +325,7 @@ details:not([open]) .ans{display:none}
 .eyebrow{display:inline-flex}
 /* prose / content */
 .crumbs{margin:0 0 1rem;font-size:.88rem;color:var(--muted)}
-.crumbs a{color:var(--muted)}
+.crumbs a{color:var(--muted);display:inline-flex;align-items:center;min-height:26px;padding:.2rem 0}
 .crumbs span{margin:0 .25rem}
 .prose{padding-bottom:2.4rem}
 .prose>h2{margin-top:2.2rem;font-size:clamp(1.45rem,2.4vw,1.9rem);max-width:32ch}
@@ -385,6 +385,7 @@ legend{font-family:var(--serif);font-size:1.2rem;padding:0 .4rem}
 .field{margin-top:1rem}
 .field label,.field .label{display:block;margin-bottom:.4rem;font-weight:600;font-size:.95rem}
 .field .help{display:block;margin:-.15rem 0 .45rem;color:var(--muted);font-size:.9rem;font-weight:400}
+.field label .help{display:inline;margin:0;font-weight:500}
 .req{color:var(--brass-deep)}
 input[type="text"],input[type="url"],input[type="email"],input[type="password"],input[type="tel"],input[type="search"],input[type="number"],input[type="date"],textarea,select{width:100%;max-width:100%;display:block;box-sizing:border-box;border:1px solid rgba(27,61,52,.2);background:#fff;border-radius:.7rem;padding:.7rem .8rem;font:inherit;font-size:1rem;line-height:1.4;color:var(--ink);-webkit-appearance:none;appearance:none}
 textarea{min-height:7.5rem;resize:vertical}
@@ -796,13 +797,30 @@ table.prospects .mono { color: var(--ink-2); }
 .mock-note{margin:.7rem 0 0;font-size:.78rem;font-weight:650;letter-spacing:.02em;color:var(--muted)}
 .sample-example{max-width:40rem;margin-top:1.6rem}
 .demo-banner{font-size:.95rem;padding:.5rem .9rem}
+.sample-form,.sample-confirm{padding:1.3rem 1.25rem 1.2rem;border-radius:1.1rem;max-width:34rem;margin-top:1.1rem}
+.sample-form[hidden],.sample-confirm[hidden]{display:none}
+.sample-form .field{margin-top:1rem}
+.sample-form .field:first-child{margin-top:0}
+.sample-form textarea{min-height:4.2rem}
+.field-hint{margin:.3rem 0 0;font-size:.85rem;color:var(--muted)}
+.field-hint[hidden]{display:none}
+.sample-fallback{margin:0;font-size:.9rem;color:var(--muted)}
+.sample-fallback a,.login-error a{color:var(--forest);font-weight:650}
+.sample-confirm h3{font-family:var(--serif);margin:0 0 .5rem}
+.sample-confirm:focus{outline:2px solid var(--focus);outline-offset:2px}
+.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--draft)}
+.btn[disabled]{opacity:.65;cursor:progress}
 /* #sample must span the homepage 12-column grid on desktop, or it collapses into one column */
 body.home main>#sample{grid-column:1/-1}
 @media (min-width:960px){
- body.home #sample>.wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:1rem 2.5rem;align-items:center}
+ body.home #sample>.wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:1rem 2.5rem;align-items:start}
  body.home #sample .section-head{grid-column:1;margin:0}
- body.home #sample .hero-actions{grid-column:1}
+ body.home #sample .sample-form,body.home #sample .sample-confirm{grid-column:1}
  body.home #sample .sample-example{grid-column:2;grid-row:1/3;margin-top:0;max-width:none}
+}
+@media (max-width:359px){
+ .offer span{white-space:normal}
 }
 /* Readable B2B sample rows are taller than the old grey bars; let the step panel grow to fit them */
 .panel-wrap:has(.co-row){min-height:0}

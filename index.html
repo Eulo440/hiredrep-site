@@ -134,7 +134,7 @@
     "name": "Do you have references yet?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Not yet that we can share, and we won't invent any. Instead of asking you to trust claims, we show you the work: a sample of 10 target companies and the messaging, which you approve before anyone is contacted. You can request that sample by email with no card. Your first month is free, and you can cancel anytime."
+     "text": "Not yet that we can share, and we won't invent any. Instead of asking you to trust claims, we show you the work: a sample of 10 target companies and the messaging, which you approve before anyone is contacted. You can request that sample with no card. Your first month is free, and you can cancel anytime."
     }
    },
    {
@@ -173,7 +173,7 @@
 <header class="site-header">
   <div class="wrap header-inner glass">
     <a class="logo" href="/" aria-label="HiredRep.ai home">
-      <img class="logo-mark" src="/assets/mark.svg" alt="">
+      <img class="logo-mark" src="/assets/mark.svg" alt="" width="28" height="28">
       <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
@@ -260,10 +260,43 @@
       <div class="section-head rv">
         <p class="section-label">See the work first</p>
         <h2>Request a free 10-company sample.</h2>
-        <p>Email us your website. We reply with a sample of 10 target companies for your business, each with the contact or role, one line on why it fits, and the public source used. No card and no signup. Nobody is contacted until you approve the sample and the messaging.</p>
+        <p>Tell us your website and who you sell to. We reply with a sample of 10 target companies for your business, each with the contact or role, one line on why it fits, and the public source used. No card and no signup. Nobody is contacted until you approve the sample and the messaging.</p>
       </div>
-      <div class="hero-actions rv">
-        <a class="btn" href="mailto:john@hiredrep.ai?subject=Free%2010-company%20sample&amp;body=My%20website%3A%20">Request a free 10-company sample <span aria-hidden="true">→</span></a>
+      <form id="sample-form" class="sample-form glass" novalidate>
+        <div class="field">
+          <label for="sample-email">Work email <span class="req" aria-hidden="true">*</span></label>
+          <input id="sample-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourcompany.com" required aria-describedby="sample-error">
+          <p id="sample-email-hint" class="field-hint" hidden>A work email helps us match your company. You can still use this address.</p>
+        </div>
+        <div class="field">
+          <label for="sample-website">Company website <span class="req" aria-hidden="true">*</span></label>
+          <input id="sample-website" name="website" type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="url" maxlength="200" placeholder="https://yourcompany.com" required aria-describedby="sample-error">
+        </div>
+        <div class="field">
+          <label for="sample-target">Who do you sell to? <span class="req" aria-hidden="true">*</span></label>
+          <input id="sample-target" name="target_buyer" type="text" maxlength="300" placeholder="e.g. Owners of 10–100 person manufacturing firms in Texas" required aria-describedby="sample-error">
+        </div>
+        <div class="field">
+          <label for="sample-notes">Geography or notes (optional)</label>
+          <textarea id="sample-notes" name="notes" rows="2" maxlength="500" placeholder="Optional: service area, deal size, or companies to skip"></textarea>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="sample-fax">Company fax</label>
+          <input id="sample-fax" name="company_fax" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <input id="sample-ts" name="form_ts" type="hidden" value="">
+        <div class="form-actions">
+          <button class="btn" type="submit" id="sample-submit-btn">Request free 10-company sample <span aria-hidden="true">→</span></button>
+          <p class="sample-fallback">Prefer email? <a href="mailto:john@hiredrep.ai?subject=Free%2010-company%20sample&amp;body=My%20website%3A%20" data-sample-mailto>Email john@hiredrep.ai</a></p>
+        </div>
+        <p id="sample-error" class="login-error" role="alert" aria-live="assertive" hidden></p>
+        <noscript>
+          <p class="sample-fallback">This form needs JavaScript. <a href="mailto:john@hiredrep.ai?subject=Free%2010-company%20sample&amp;body=My%20website%3A%20" data-sample-mailto>Email john@hiredrep.ai</a> with your website instead.</p>
+        </noscript>
+      </form>
+      <div id="sample-confirm" class="sample-confirm glass" tabindex="-1" hidden>
+        <h3>Sample request received.</h3>
+        <p>We'll research 10 target companies for <strong id="sample-confirm-site"></strong> and send the list to <strong id="sample-confirm-email"></strong> — with each contact or role, a one-line fit note, and the public source used. No card, no signup, and nobody is contacted.</p>
       </div>
       <div class="mock sample-example rv">
         <div class="mock-h"><span>Sample of 10 targets</span><span class="ex">Example</span></div>
@@ -318,7 +351,7 @@
         </details>
         <details class="glass">
           <summary>Do you have references yet?</summary>
-          <div class="ans"><div><p>Not yet that we can share, and we won't invent any. Instead of asking you to trust claims, we show you the work: a sample of 10 target companies and the messaging, which you approve before anyone is contacted. You can request that sample by email with no card. Your first month is free, and you can cancel anytime.</p></div></div>
+          <div class="ans"><div><p>Not yet that we can share, and we won't invent any. Instead of asking you to trust claims, we show you the work: a sample of 10 target companies and the messaging, which you approve before anyone is contacted. You can request that sample with no card. Your first month is free, and you can cancel anytime.</p></div></div>
         </details>
         <details class="glass">
           <summary>Do I need a card for the free month?</summary>
@@ -371,8 +404,8 @@
 <footer class="site-footer">
     <div class="wrap">
       <div class="footer-inner">
-        <a class="logo" href="index.html" aria-label="HiredRep.ai home">
-          <img class="logo-mark" src="assets/mark.svg" alt="">
+        <a class="logo" href="/" aria-label="HiredRep.ai home">
+          <img class="logo-mark" src="assets/mark.svg" alt="" width="28" height="28">
           <span class="logo-text"><span class="logo-word">HiredRep</span><span class="logo-tld">.ai</span></span>
         </a>
         <nav class="footer-links" aria-label="Footer">
@@ -444,5 +477,7 @@ document.documentElement.classList.add("js");
   if(d.open){d.classList.add("closing");setTimeout(function(){d.open=false;d.classList.remove("closing")},340)}else{d.open=true;d.classList.add("closing");requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove("closing")})})}})});
 })();
 </script>
+<script src="/js/ga4-funnel-events.js?v=1"></script>
+<script src="/js/sample-form.js?v=1"></script>
 </body>
 </html>
